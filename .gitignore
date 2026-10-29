@@ -1,0 +1,28 @@
+# env
+.env
+frontend/.env
+backend/.env
+
+# node
+node_modules/
+frontend/dist/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor
+.vscode/
+.idea/
+
+# os
+.DS_Store
+
+certs/*
+
+# cypress (qa-automation)
+qa-automation/cypress/screenshots/
+qa-automation/cypress/videos/
+qa-automation/cypress/downloads/

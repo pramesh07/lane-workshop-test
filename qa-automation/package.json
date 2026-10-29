@@ -1,0 +1,23 @@
+{
+  "name": "qa-automation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "./run.sh",
+    "test:headed": "./run.sh --headed",
+    "test:smoke": "./run.sh cypress/e2e/smoke.cy.ts",
+    "test:chrome": "BROWSER=chrome ./run.sh",
+    "test:electron": "BROWSER=electron ./run.sh",
+    "test:firefox": "BROWSER=firefox ./run.sh",
+    "open": "cypress open --e2e --browser chrome",
+    "typecheck": "tsc -p .",
+    "verify": "cypress verify",
+    "clean": "rm -rf cypress/screenshots cypress/videos cypress/downloads"
+  },
+  "devDependencies": {
+    "@testing-library/cypress": "10.1.3",
+    "@types/node": "^24.13.3",
+    "cypress": "16.1.1",
+    "typescript": "7.0.2"
+  }
+}

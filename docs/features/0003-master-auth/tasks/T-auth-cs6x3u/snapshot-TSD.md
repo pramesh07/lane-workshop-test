@@ -1,0 +1,9 @@
+## TSD S-0003.02 — Log in  (PRD §S-0003.02)
+| Aspect | Spec |
+|--------|------|
+| Interfaces | `POST /api/auth/login`, JSON body `{email: string, password: string}`. Returns **200** with `{access_token: string, token_type: "bearer", expires_in: <seconds>}` and `Set-Cookie: refresh_token=<jwt>; HttpOnly; SameSite=Lax; Path=/api/auth; Max-Age=<refresh lifetime>` (plus `Secure` when configured). **401** `{detail: "Invalid email or password"}`. **422** for a malformed body. `GET /api/auth/me` with `Authorization: Bearer <access>` returns **200** `{id, email}`, or **401**. |
+| Data / State | New `refresh_tokens` table: `jti` (PK), `user_id` (FK → users), `expires_at`, `revoked_at` (nullable), `created_at`. A successful login inserts one row. |
+| Behavior | The email is matched case-insensitively. Success requires an existing, active user and a matching password. Unknown email, wrong password, and inactive user all give the identical 401 body. The access token expires `ACCESS_TOKEN_EXPIRE_MINUTES` after issue, and `expires_in` matches that. Password and hash never appear in any response. |
+| Access | `login` is public. `me` requires a valid access token. |
+| Boundaries | Clock (the current time, used for token issue and expiry). It's injected so tests can control it. |
+| Tests | **unit:** an issued access token decodes to the right `sub`/`type`/`exp`; a token signed with a different secret, an expired one, or one of the wrong `type` is rejected. **integration:** successful login returns the body shape, sets the cookie attributes, and creates a `refresh_tokens` row; wrong password, unknown email, and inactive user each return the identical 401; a missing field returns 422; `me` with a login's token returns `{id, email}`. **smoke:** login → `me` over the HTTP client, using the real clock and real Postgres. |
