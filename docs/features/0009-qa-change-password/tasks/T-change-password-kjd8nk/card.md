@@ -1,11 +1,4 @@
-## Task T-change-password-kjd8nk — <title>
-**Parent:** story S-0009.nn · feature 0009 (docs/features/0009-qa-change-password/ — its TEST-PLAN.md + TEST-CASES.md)
-**Slice:** a complete observable behavior end-to-end + tests (full vertical — a disconnected layer = smell)
-**Acceptance criteria:** (tag each `behavior`/`invariant`/`non-functional`/`e2e`; behavior ACs = observable outcome through an interface — NO "calls X / saves to table Y / uses lib Z")
-- [ ] AC-1 [behavior]: <observable outcome through interface>
-**End-to-end AC:** AC-<n> [e2e] — reachable through the running app (required: green component/unit ≠ reachable)
-**Tests:** AC-1  ← ordered; first = tracer bullet
-<!-- exception: Tests: N/A — reason: config | scaffolding | spike | tooling | integration.  Tests: refactor — <what stays green> for behaviour-preserving work (lane proves pass→pass) -->
-**Test scope:** tests/T-change-password-kjd8nk/   ← documentation: where this task's OWN tests live. Scope is NOT configured — red/green scope to the changed test files and `verify` derives it from the RED commits (ADR-0002); `review` runs the FULL suite. This line is a human pointer only.
-<!-- approval: written by `lane approve` as frontmatter (approved_by/at/sha256) after a human confirms — never hand-edit -->
-**Done =** reviewable PR, all tests pass, links to chain. One PR per task (default).
+## Task T-change-password-kjd8nk — TC-04: Invalid input is caught by the form before any request is sent
+**Parent:** story S-0009.04 · QA feature 0009 · tests 0005-enhancement-change-password
+**Tests:** N/A — QA acceptance case: proof is the storyboard + the e2e, signed in the QA report; the e2e runs in CI
+**Exec plan:** Explore the frozen case with Cypress against the running build at `BASE_URL` (`http://localhost:5173`), Chrome, signed in as `DEFAULT_EMAIL` / `DEFAULT_PASSWORD` from `qa-automation/.env`; a screenshot per step into `exploration/`. Three attempts in one dialog session — mismatch (`QaNewPass3!` / `QaNewPass4!`), seven characters (`Qa1234!`), and the new password equal to the current one — each expected to be stopped by the form with its own validation message and NO toast of either kind; the absence of a toast is what shows no request was sent. The case never changes the stored password, and ends by proving `DEFAULT_PASSWORD` still signs in — no restore needed. If the app instead answers one of the three with a server error toast, that is a finding, not something to reinterpret. Only after a PASS storyboard, write one spec at `qa-automation/cypress/e2e/spec/0009-change-password/tc-04-form-validation.cy.ts` — role/label queries, no fixed sleeps, no product code touched. No B-N behaviours (no TDD ledger on a QA case).
