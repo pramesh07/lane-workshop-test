@@ -7,8 +7,9 @@ approved_at: ""
 > (S-<FEAT>.01, S-<FEAT>.02, … — never repeated). Each section becomes ONE QA task, and
 > `lane start` freezes that section as the task's `snapshot-TSD.md` — the case the exploration
 > and the e2e are judged against. Use `###` (never `##`) inside a case: a `##` heading ends the
-> section. Black-box only: every expected result is observable through the UI or the public API
-> — never through the code's internals. Gate 2 of 3.
+> section. Black-box, **UI only**: every expected result is observable in the browser — never
+> through the code's internals, and never through a direct API call (API-level behaviour is the
+> dev backend suite's). Gate 2 of 3.
 > After gate 2 — the breakdown is mechanical: one card per case, exactly as
 > `.lane/assists/qa-test-cases.md` § "After gate 2" says. The dev breakdown assist
 > (`assist_breakdown`, slicing into vertical slices) does not apply to a qa feature.
@@ -21,4 +22,4 @@ approved_at: ""
 | Automation | <automated / manual> |
 | Preconditions / Test data | <state the run sets up for itself> |
 | Steps (Given / When / Then) | <Given … / When … / And … / Then … — one clause per step of the exploration storyboard> |
-| Expected result | <observable through the UI or API only> |
+| Expected result | <observable in the browser UI only; a toast is "a success/error toast", never its wording> |
