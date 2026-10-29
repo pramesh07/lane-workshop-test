@@ -43,8 +43,8 @@
 - <what limited the exploration itself (missing data, a flaky boot) — never a product bug; "none">
 
 ### Artifacts
-- [video](exploration/video.mp4) — the Cypress run of the exploration script, step by step
-- no trace: Cypress records none (note it under Obstacles, never fake one)
+- [video](exploration/video.webm) — one chapter per step
+- [trace](exploration/trace.zip) — open with `npx playwright show-trace exploration/trace.zip`
 
 ## Evidence manifest
 | File | sha256 |

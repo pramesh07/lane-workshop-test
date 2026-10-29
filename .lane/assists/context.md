@@ -14,7 +14,7 @@ Method:
    for `codegraph explore "<question>"` FIRST — trace the request/bootstrap flow, the
    layering, the core domain model, and the frontend data layer. Otherwise fan out read-only
    explore subagents over those subsystems and keep only the conclusions.
-3. Drive the running app (Cypress against `BASE_URL`, or MCP) ONLY to resolve product/UX doubts the code and
+3. Drive the running app (Playwright/MCP) ONLY to resolve product/UX doubts the code and
    README can't answer. Never block on it.
 4. Fill each doc, keeping the template's section headings and replacing every <placeholder>:
    - PRODUCT.md      — what it is, who uses it (roles + access), what it does (real

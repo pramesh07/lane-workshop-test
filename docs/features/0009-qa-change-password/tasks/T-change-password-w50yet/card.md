@@ -1,4 +1,0 @@
-## Task T-change-password-w50yet — TC-01: A signed-in user changes their password from the board
-**Parent:** story S-0009.01 · QA feature 0009 · tests 0005-enhancement-change-password
-**Tests:** N/A — QA acceptance case: proof is the storyboard + the e2e, signed in the QA report; the e2e runs in CI
-**Exec plan:** Explore the frozen case with Cypress against the running build at `BASE_URL` (`http://localhost:5173`), Chrome, signed in as `DEFAULT_EMAIL` / `DEFAULT_PASSWORD` from `qa-automation/.env`; a screenshot per step into `exploration/`. New password `QaNewPass1!`; the case restores `DEFAULT_PASSWORD` as its last step, so the shared account is left as found. Only after a PASS storyboard, write one spec at `qa-automation/cypress/e2e/spec/0009-change-password/tc-01-change-password-from-board.cy.ts` — role/label queries, toast read by `data-type` in the Notifications region, no fixed sleeps, no product code touched. No B-N behaviours (no TDD ledger on a QA case).

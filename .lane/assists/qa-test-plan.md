@@ -31,25 +31,10 @@ One QA feature per dev feature: create it with `lane new qa <src-slug> --idempot
 the technical design beyond its Source line.
 - Map every story and acceptance criterion of the PRD into "Stories under test". Every
   `e2e`-tagged AC is covered, or listed under **Out** with the reason.
-- **This track tests through the browser UI only.** An API-only story — an endpoint whose
-  acceptance criteria are HTTP-level — goes under **Out**, reason "covered by the dev backend
-  pytest suite"; never plan a `cy.request` case for it.
 - Name the negative and boundary cases the PRD implies but does not spell out (empty input,
   wrong role, the limit and one past it, a double submit).
-- **Environments and test data** are fixed by this project's harness — state them, do not
-  invent alternatives:
-  - the build under test is **already running**; the suite never boots the frontend, a
-    database or a mock server. It is reached by `BASE_URL` (shell or `qa-automation/.env`).
-    Ask me for the base URL if the plan does not have one.
-  - harness: **Cypress** (pinned) at `qa-automation/`, run with `npm test` / `./run.sh`,
-    retries 0 so a flake fails loudly; default browser Chrome (Electron and Firefox available).
-  - specs live under `qa-automation/cypress/e2e/spec/<qa-slug>/` — the `spec/` folder is what
-    lane counts as tests.
-  - selectors are role/label via `@testing-library/cypress`; the only `data-*` read allowed is
-    the toast library's `data-type` for success vs error. Product code is never edited to add
-    a test id.
-  - every run creates its own data (a unique email per run) — never a hand-seeded database or
-    a shared account.
+- Name how the app boots for exploration and e2e, the e2e folder, the browsers, and the test
+  data the run creates for itself — never a hand-seeded database or a shared account.
 - Under Risks, name what could make a test lie (timing, selectors, shared state) and the fix.
 - If the PRD is too vague to test, that is a finding: ask me and record the answer here.
 

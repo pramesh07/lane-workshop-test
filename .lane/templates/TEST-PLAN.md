@@ -29,7 +29,7 @@ approved_at: ""
 <which of: functional e2e · negative / boundary · accessibility · cross-browser · smoke — and what each covers>
 
 ## Environments and test data
-<the BASE_URL of the already-running build under test (the harness never boots the app, a database or a mock), the Cypress harness at `qa-automation/` and the spec folder `qa-automation/cypress/e2e/spec/<qa-slug>/`, browsers, and the accounts/data each run creates for itself — never hand-seeded, never shared>
+<where the app runs for exploration and e2e (base URL, how it boots), browsers, seed data, accounts — all created by the run itself, never by hand>
 
 ## Entry and exit criteria
 **Entry:** <what must be true before a case is explored — e.g. the PRD stamp, the dev tasks landed, the e2e harness on trunk>

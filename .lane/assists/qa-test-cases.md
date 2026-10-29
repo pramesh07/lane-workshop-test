@@ -12,17 +12,10 @@ S-<FEAT>.02 — TC-02, …) and never give two cases one id. Inside a case use `
   happy path.
 - **Steps** are Given / When / Then clauses separated by ` / ` — each clause becomes one step
   of the exploration storyboard, so write each as something a tester can do or see.
-- **Expected result** is observable **in the browser UI** — never a table row, a log line, a
-  function call, or an HTTP response read directly. This track tests through the UI only: an
-  API-only story goes under **Out** in the plan and gets no case here, because the dev backend
-  pytest suite already covers it. Never write a `cy.request`-shaped case.
-- Where a toast is the evidence, say *a success toast* / *an error toast* — never its wording.
-  The PRD fixes no toast text, and the spec reads the type, not the words.
+- **Expected result** is observable through the UI or the public API only — never a table row,
+  a log line or a function call.
 - **Automation:** `automated` unless a human genuinely has to look (visual judgement, a
-  physical device). An `automated` case becomes one Cypress spec at
-  `qa-automation/cypress/e2e/spec/<qa-slug>/tc-NN-<what>.cy.ts`, run against an already-running
-  build via `BASE_URL` — so every case must be reachable with role/label queries and must set
-  up its own data.
+  physical device).
 
 Ask me each gap as a direct question and wait for my answer. Update THIS file in place. Never
 run `lane approve`.
@@ -44,7 +37,7 @@ dev breakdown assist does not apply. In the main checkout, on the integration br
    ## Task <T-ID> — TC-nn: <case title>
    **Parent:** story S-<QA-NUM>.nn · QA feature <QA-NUM> · tests <SRC>
    **Tests:** N/A — QA acceptance case: proof is the storyboard + the e2e, signed in the QA report; the e2e runs in CI
-   **Exec plan:** short and unsigned — how this case is explored with Cypress against BASE_URL, then (only after a PASS storyboard) automated: test data the run makes for itself, and the spec to write later at `qa-automation/cypress/e2e/spec/<qa-slug>/tc-NN-<what>.cy.ts`; no B-N behaviours (no TDD ledger on a QA case)
+   **Exec plan:** short and unsigned — how this case is explored, then (only after a PASS storyboard) automated: environment, test data, the e2e file to write later; no B-N behaviours (no TDD ledger on a QA case)
    ```
    A `manual` case: `**Tests:** N/A — manual test case: the storyboard is the record`.
 3. Each new `task.yaml` — read the signed plan's answer (its `**Answer:**` line):
