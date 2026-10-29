@@ -1,0 +1,55 @@
+{
+  "kind": "qa",
+  "label": "QA track of an approved dev feature: test plan ★ → test cases ★ → per case: explore (STORYBOARD.md) → e2e → QA report ★",
+  "rung": null,
+  "nouns": { "unit": "qa", "child": "case" },
+  "steps": [
+    {
+      "type": "artifact",
+      "id": "test-plan",
+      "file": "TEST-PLAN.md",
+      "template": "TEST-PLAN.md",
+      "phase": "SCOPE",
+      "role": "prd",
+      "approve": "human",
+      "grounded": false,
+      "assist": "assist_qa_test_plan",
+      "scaffold": true,
+      "label": "Fill TEST-PLAN.md — QA starts only once the source PRD + TSD are approved; write the Source PRD/TSD lines and answer 'already built?'",
+      "approveLabel": "Human gate (Gate 1) → QA runs lane approve — signs the test plan and its links to the source PRD and TSD"
+    },
+    {
+      "type": "artifact",
+      "id": "test-cases",
+      "file": "TEST-CASES.md",
+      "template": "TEST-CASES.md",
+      "phase": "SPEC",
+      "role": "tsd",
+      "approve": "human",
+      "grounded": false,
+      "assist": "assist_qa_test_cases",
+      "scaffold": true,
+      "label": "Fill TEST-CASES.md — one `## TSD S-NNNN.nn — TC-nn` section per test case",
+      "approveLabel": "Human gate (Gate 2) → QA runs lane approve — signs the test cases; then one card per case (see TEST-CASES.md, 'After gate 2')"
+    },
+    {
+      "type": "tasks",
+      "mode": "cards",
+      "cardGate": false,
+      "planGate": false,
+      "review": "human",
+      "tests": "card",
+      "steps": [
+        {
+          "id": "storyboard",
+          "file": "STORYBOARD.md",
+          "template": "STORYBOARD.md",
+          "approve": "human",
+          "assist": "assist_qa_storyboard",
+          "scaffold": true,
+          "label": "Explore the frozen case on the running app — fill STORYBOARD.md, a screenshot per step"
+        }
+      ]
+    }
+  ]
+}
