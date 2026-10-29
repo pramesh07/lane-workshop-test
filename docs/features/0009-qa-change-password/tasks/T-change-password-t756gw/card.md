@@ -1,11 +1,4 @@
-## Task T-change-password-t756gw — <title>
-**Parent:** story S-0009.nn · feature 0009 (docs/features/0009-qa-change-password/ — its TEST-PLAN.md + TEST-CASES.md)
-**Slice:** a complete observable behavior end-to-end + tests (full vertical — a disconnected layer = smell)
-**Acceptance criteria:** (tag each `behavior`/`invariant`/`non-functional`/`e2e`; behavior ACs = observable outcome through an interface — NO "calls X / saves to table Y / uses lib Z")
-- [ ] AC-1 [behavior]: <observable outcome through interface>
-**End-to-end AC:** AC-<n> [e2e] — reachable through the running app (required: green component/unit ≠ reachable)
-**Tests:** AC-1  ← ordered; first = tracer bullet
-<!-- exception: Tests: N/A — reason: config | scaffolding | spike | tooling | integration.  Tests: refactor — <what stays green> for behaviour-preserving work (lane proves pass→pass) -->
-**Test scope:** tests/T-change-password-t756gw/   ← documentation: where this task's OWN tests live. Scope is NOT configured — red/green scope to the changed test files and `verify` derives it from the RED commits (ADR-0002); `review` runs the FULL suite. This line is a human pointer only.
-<!-- approval: written by `lane approve` as frontmatter (approved_by/at/sha256) after a human confirms — never hand-edit -->
-**Done =** reviewable PR, all tests pass, links to chain. One PR per task (default).
+## Task T-change-password-t756gw — TC-02: Wrong current password shows an error and keeps the user signed in
+**Parent:** story S-0009.02 · QA feature 0009 · tests 0005
+**Tests:** N/A — QA acceptance case: proof is the storyboard + the e2e, signed in the QA report; the e2e runs in CI
+**Exec plan:** short and unsigned — explore the case with a Cypress-driven storyboard against BASE_URL (http://localhost:5173, app already running), registering a fresh user for the run; only after a PASS storyboard, automate it as `qa-automation/cypress/e2e/spec/change-password/tc02-wrong-current-password.cy.ts` (toasts judged by `data-type`, retries: 0); no B-N behaviours (no TDD ledger on a QA case)
