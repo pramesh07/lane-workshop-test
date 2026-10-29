@@ -12,8 +12,9 @@ S-<FEAT>.02 — TC-02, …) and never give two cases one id. Inside a case use `
   happy path.
 - **Steps** are Given / When / Then clauses separated by ` / ` — each clause becomes one step
   of the exploration storyboard, so write each as something a tester can do or see.
-- **Expected result** is observable through the UI or the public API only — never a table row,
-  a log line or a function call.
+- **Expected result** is observable through the UI only — never a table row, a log line, a
+  function call or an API response. A toast is judged by its type (success / error), never its
+  wording.
 - **Automation:** `automated` unless a human genuinely has to look (visual judgement, a
   physical device).
 
@@ -37,7 +38,7 @@ dev breakdown assist does not apply. In the main checkout, on the integration br
    ## Task <T-ID> — TC-nn: <case title>
    **Parent:** story S-<QA-NUM>.nn · QA feature <QA-NUM> · tests <SRC>
    **Tests:** N/A — QA acceptance case: proof is the storyboard + the e2e, signed in the QA report; the e2e runs in CI
-   **Exec plan:** short and unsigned — how this case is explored, then (only after a PASS storyboard) automated: environment, test data, the e2e file to write later; no B-N behaviours (no TDD ledger on a QA case)
+   **Exec plan:** short and unsigned — how this case is explored, then (only after a PASS storyboard) automated: environment, test data, the Cypress spec to write later (`qa-automation/cypress/e2e/spec/<feature>/tcNN-<what>.cy.ts`); no B-N behaviours (no TDD ledger on a QA case)
    ```
    A `manual` case: `**Tests:** N/A — manual test case: the storyboard is the record`.
 3. Each new `task.yaml` — read the signed plan's answer (its `**Answer:**` line):

@@ -33,8 +33,11 @@ the technical design beyond its Source line.
   `e2e`-tagged AC is covered, or listed under **Out** with the reason.
 - Name the negative and boundary cases the PRD implies but does not spell out (empty input,
   wrong role, the limit and one past it, a double submit).
-- Name how the app boots for exploration and e2e, the e2e folder, the browsers, and the test
-  data the run creates for itself — never a hand-seeded database or a shared account.
+- Name the `BASE_URL` of the already-running app (exploration and e2e never boot it, a database
+  or a mock), the e2e folder (`qa-automation/cypress/e2e/spec/<feature>/`), the browsers
+  (Cypress: chrome by default), and the test data the run creates for itself — never a
+  hand-seeded database or a shared account.
+- UI only: API-level stories go under **Out** with the reason — no `cy.request` cases.
 - Under Risks, name what could make a test lie (timing, selectors, shared state) and the fix.
 - If the PRD is too vague to test, that is a finding: ask me and record the answer here.
 

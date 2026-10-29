@@ -9,7 +9,7 @@
 
 **Case:** S-NNNN.nn — TC-nn: case title
 **Storyboard:** `STORYBOARD.md` — Outcome PASS — sha256 64-hex (`sha256sum STORYBOARD.md`, the committed file)
-**Test:** `e2e/…/tc-nn-….spec.ts`
+**Test:** `qa-automation/cypress/e2e/spec/…/tcNN-….cy.ts`
 
 ✅ **Conformant:** each step and expected result of the case, and where the test asserts it
 - Step 1 — … → `spec line N`
@@ -29,11 +29,11 @@
 **Reviewer checklist:** (QA ticks each — `lane approve` refuses while one is open)
 - [ ] The storyboard reads Outcome PASS, every step heading is the case's clause verbatim, every step has a verdict and a screenshot
 - [ ] The storyboard sha256 above matches the committed `STORYBOARD.md`, and its evidence manifest matches the files in `exploration/`
-- [ ] Every expected result of the case is asserted — through the UI or the public API only
+- [ ] Every expected result of the case is asserted — through the UI only; toasts by `data-type`, never text
 - [ ] The test walks the storyboard's steps, and every asserted value comes from the CASE — never from a storyboard "Saw" line
 - [ ] The test sets up its own data (no hand-made state, no other test's leftovers)
 - [ ] No product code changed — test files, page objects, fixtures, harness config only
-- [ ] No fixed sleeps; selectors are user-facing (role, label, text)
+- [ ] No fixed sleeps (`cy.wait(ms)`); selectors are user-facing (`findByRole`, `findByLabelText`), never CSS
 - [ ] The test passes alone AND with the whole e2e suite
 
 **Human verdict:** the lane approve stamp records who signed
