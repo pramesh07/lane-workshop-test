@@ -8,7 +8,7 @@
 
 **Case:** S-NNNN.nn — TC-nn: case title
 **Storyboard:** `STORYBOARD.md` — Outcome PASS — sha256 64-hex (`sha256sum STORYBOARD.md`, the committed file)
-**Test:** `e2e/…/tc-nn-….spec.ts`
+**Test:** `qa-automation/cypress/e2e/spec/…/tcnn-….cy.ts`
 
 ✅ **Conformant:** each step and expected result of the case, and where the test asserts it
 - Step 1 — … → `spec line N`

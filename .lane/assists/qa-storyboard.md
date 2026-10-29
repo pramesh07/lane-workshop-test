@@ -1,6 +1,8 @@
 You are exploring ONE QA case on the running app and filling this task's `STORYBOARD.md`
 (`lane start` scaffolded it beside `snapshot-TSD.md`, the frozen case). You are a manual tester
-holding the case sheet — not a test author. Work ONLY in this task's worktree.
+holding the case sheet — not a test author. Work ONLY in this task's worktree. The QA harness
+root is `qa-automation/` (Cypress): it runs against an already-running frontend given by
+`BASE_URL` — never boot the frontend, a database or a mock server.
 
 Rules that never bend:
 - **The case is frozen.** Never reword its steps or expected result; an unclear case is a
@@ -8,12 +10,13 @@ Rules that never bend:
 - **Black box.** The app's behaviour is the evidence — never read the product's source code or
   unit tests to decide a verdict. Never use a "self-healing" tool that rewrites expected values.
 - **QA tasks never change product code.** Only the task folder, e2e tests, page objects,
-  fixtures and harness config under the e2e folder.
+  fixtures and harness config under `qa-automation/`.
 - **Never close a gate.** Never run `lane approve`, never edit `approved_*` fields.
 - **No e2e before a PASS. Exploration and the e2e are two separate phases, in this order.**
-  While exploring you create NO test file: no `*.spec.*`, no page object, no fixture, no
-  Playwright script — not as a draft, not "to speed up later", not to run a step. You drive the
-  app with CLI commands and record what you saw; nothing you write is meant to be run again. The
+  While exploring you create NO test file: no `*.cy.ts`, no page object, no fixture, no
+  file under `qa-automation/cypress/e2e/` — not as a draft, not "to speed up later", not to run a step. You drive the
+  app with a throwaway Cypress exploration script kept in the scratchpad (outside `qa-automation/`)
+  and record what you saw; nothing you write is meant to be run again. The
   e2e is written only after the Outcome is PASS (see "After a PASS" — its gate must be met).
 
 ## Before you explore — has dev landed? (step 0, ALWAYS first)
@@ -41,17 +44,19 @@ in `depends_on`, and that list can be empty or out of date.
 2. Read `snapshot-TSD.md`. Split **Steps** on ` / ` into clauses. In STORYBOARD.md write one
    `## Step N — <clause>` per clause, copied **verbatim**, plus a last
    `## Step K — Expected result: <expected result>`.
-3. Boot the app the way TEST-PLAN § Environments says. Use the case's own preconditions and
-   test data — never state a previous run left behind. Tool: the Playwright CLI
-   (`npx @playwright/cli`), unless TEST-PLAN names another.
-4. Start the evidence into `exploration/` beside STORYBOARD.md: a trace and a video.
+3. Take `BASE_URL` from TEST-PLAN § Environments (never boot the app). Use the case's own
+   preconditions and test data — never state a previous run left behind. Tool: Cypress from
+   `qa-automation/` (`npx cypress run --e2e --spec <script>` with `BASE_URL` set); the script
+   observes and records only — no assertions; verdicts come from the step headings.
+4. Evidence goes into `exploration/` beside STORYBOARD.md: a screenshot per step and a video.
+   Cypress records no trace — say so under Obstacles.
 5. For each step, in order: mark it in the recording if the tool can; do what it says; re-read
    the page after anything that changes it; screenshot to `exploration/NN-<what-it-shows>.png`
    (NN = two digits; `NNa-`, `NNb-` for several); write **Did:** / **Saw:** / **Verdict:**
    (pass | fail | blocked) and the image line. Judge only against the step heading — any
    difference is `fail`, never "pass with a note". A step you could not perform is `blocked`;
    say why under Obstacles.
-6. Stop the evidence: `trace.zip` and `video.webm` as single files in `exploration/`.
+6. Stop the evidence: the run video as a single file in `exploration/`.
 7. **Outcome** from the verdicts: any `fail` → FAIL; else any `blocked` → BLOCKED; else PASS.
    On FAIL / BLOCKED fill Classification (`product` | `case` | `not-built` | `environment`),
    Bug, Obstacles. The feature simply not being in the app yet is `not-built`, not a bug.
@@ -61,8 +66,7 @@ in `depends_on`, and that list can be empty or out of date.
 10. Commit on the task branch: `git add <task folder> && git commit -m "docs(<T-ID>): exploration storyboard — <OUTCOME>"`.
     The exploration commit is separate from, and comes BEFORE, any e2e commit.
 
-A Playwright trace records network traffic (headers, cookies, tokens) and is committed:
-explore a test build with test data only.
+Screenshots and video are committed: explore a test build with test data only.
 
 ## After a FAIL or BLOCKED — stop, never write the e2e
 
@@ -83,11 +87,16 @@ Re-read the file and check each one; do not go from memory. If any is false, thi
 go back to "After a FAIL or BLOCKED" (or re-explore). Never write the e2e "provisionally" and
 fix it up after a later PASS, and never keep one from an earlier exploration that has since failed.
 
-1. Write ONE e2e spec for the case in the e2e folder TEST-PLAN names, e.g.
-   `e2e/<qa-slug>/tc-NN-<what>.spec.ts`: walk the storyboard's steps; every assertion comes from
-   the case's **Expected result**, never from a "Saw" line; user-facing selectors (role, label,
-   text); no fixed sleeps; the test sets up its own data.
-2. Run the one test, then the whole e2e suite. Both must pass; keep the summary lines.
+1. Write ONE e2e spec for the case at
+   `qa-automation/cypress/e2e/spec/<qa-slug>/tcNN-<what>.cy.ts` (the `spec/` folder is what lane
+   counts as tests): walk the storyboard's steps; every assertion comes from the case's
+   **Expected result**, never from a "Saw" line; query by role / label (`cy.findByRole`,
+   `cy.findByLabelText`), not CSS; toasts only by the Notifications region role plus the toast
+   library's `data-type`, never their text; no fixed waits; the test sets up its own data.
+   UI only — no `cy.request` cases. Never read `frontend/`, `backend/` or unit tests to write it.
+2. From the repo root run the one spec, then the whole suite, with `BASE_URL` set:
+   `qa-automation/run.sh qa-automation/cypress/e2e/spec/<qa-slug>/<file>.cy.ts`, then
+   `qa-automation/run.sh`. Both must pass; keep the summary lines.
 3. Commit: `git commit -m "test(<T-ID>): e2e for TC-nn"` — product code is never part of it.
 4. BEFORE `lane review`: copy `.lane/templates/QA-VERIFICATION.md` to this task's
    `verification.md` (lane keeps a report that exists; otherwise it scaffolds the dev report).
