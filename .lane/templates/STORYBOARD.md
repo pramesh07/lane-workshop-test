@@ -43,7 +43,8 @@
 - <what limited the exploration itself (missing data, a flaky boot) — never a product bug; "none">
 
 ### Artifacts
-- [video](exploration/video.mp4) — the Cypress run recording
+- [video](exploration/video.webm) — one chapter per step
+- [trace](exploration/trace.zip) — open with `npx playwright show-trace exploration/trace.zip`
 
 ## Evidence manifest
 | File | sha256 |

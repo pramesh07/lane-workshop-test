@@ -30,13 +30,10 @@ One QA feature per dev feature: create it with `lane new qa <src-slug> --idempot
 **3. The plan itself.** Read the source PRD in full; do NOT open source files, unit tests or
 the technical design beyond its Source line.
 - Map every story and acceptance criterion of the PRD into "Stories under test". Every
-  `e2e`-tagged AC is covered, or listed under **Out** with the reason. UI only: API-level
-  stories go under **Out** (left to the dev backend tests) — never plan `cy.request` cases.
+  `e2e`-tagged AC is covered, or listed under **Out** with the reason.
 - Name the negative and boundary cases the PRD implies but does not spell out (empty input,
   wrong role, the limit and one past it, a double submit).
-- Name the `BASE_URL` of the already-running build under test (the harness never boots the app),
-  the e2e folder — `qa-automation/` (Cypress; specs in `qa-automation/cypress/e2e/spec/`) — the
-  browsers, and the test
+- Name how the app boots for exploration and e2e, the e2e folder, the browsers, and the test
   data the run creates for itself — never a hand-seeded database or a shared account.
 - Under Risks, name what could make a test lie (timing, selectors, shared state) and the fix.
 - If the PRD is too vague to test, that is a finding: ask me and record the answer here.

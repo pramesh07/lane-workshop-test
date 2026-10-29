@@ -1,14 +1,15 @@
 ## Verification — Task <T-ID> — <date>
 > The QA report of one case — the task's only stamp. Copy this file to the task's
 > `verification.md` BEFORE `lane review` (lane keeps a report that already exists, and would
-> otherwise scaffold the dev report). The reviewer reads the e2e TEST and the storyboard against
+> otherwise scaffold the dev report; `lane review` fills the `<T-ID>`/`<date>` above for you —
+> every other token here is yours). The reviewer reads the e2e TEST and the storyboard against
 > the frozen case (`snapshot-TSD.md`) — not against the product code. ★GATE: QA ticks every
 > checklist line, then `lane approve <T-ID>`. The stamp hashes this report, and this report names
 > the storyboard's sha256, so the stamp binds the storyboard and its evidence too.
 
 **Case:** S-NNNN.nn — TC-nn: case title
 **Storyboard:** `STORYBOARD.md` — Outcome PASS — sha256 64-hex (`sha256sum STORYBOARD.md`, the committed file)
-**Test:** `qa-automation/cypress/e2e/spec/…/tcnn-….cy.ts`
+**Test:** `e2e/…/tc-nn-….spec.ts`
 
 ✅ **Conformant:** each step and expected result of the case, and where the test asserts it
 - Step 1 — … → `spec line N`

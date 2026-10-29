@@ -1,7 +1,0 @@
-{
-  "schema": 1,
-  "lane": {
-    "idempotencyKey": "qa-of:0005"
-  },
-  "ext": {}
-}

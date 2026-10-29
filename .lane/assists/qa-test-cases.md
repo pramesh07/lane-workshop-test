@@ -12,7 +12,7 @@ S-<FEAT>.02 — TC-02, …) and never give two cases one id. Inside a case use `
   happy path.
 - **Steps** are Given / When / Then clauses separated by ` / ` — each clause becomes one step
   of the exploration storyboard, so write each as something a tester can do or see.
-- **Expected result** is observable through the UI only — never a table row,
+- **Expected result** is observable through the UI or the public API only — never a table row,
   a log line or a function call.
 - **Automation:** `automated` unless a human genuinely has to look (visual judgement, a
   physical device).
