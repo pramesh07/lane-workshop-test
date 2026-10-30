@@ -1,3 +1,8 @@
+---
+approved_by: "Pramesh Karmacharya"
+approved_at: "2026-10-30"
+approved_sha256: "aee2bdd360afc2c4ec8a084dd7c02bd81a94ea88520c2c9ac3f6e6253142f12e"
+---
 # Exploration storyboard — Task T-change-password-k04v87 — TC-03: Double click sends one request
 > The frozen case (`snapshot-TSD.md`, beside this file) walked on the running app, one section
 > per step, a screenshot each. A task step of the `qa` kind: `lane done` refuses while this file
