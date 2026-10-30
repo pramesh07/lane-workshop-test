@@ -1,3 +1,8 @@
+---
+approved_by: "Pramesh Karmacharya"
+approved_at: "2026-10-30"
+approved_sha256: "5a4ad9e69e8e89a61212c757666ee2479e9c2284f56a00ecfd661837139c25f2"
+---
 # Exploration storyboard — Task T-change-password-exw9h8 — TC-01: Full journey — change, log out, old rejected, new accepted
 > The frozen case (`snapshot-TSD.md`, beside this file) walked on the running app, one section
 > per step, a screenshot each. A task step of the `qa` kind: `lane done` refuses while this file
