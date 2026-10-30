@@ -1,3 +1,8 @@
+---
+approved_by: "Pramesh Karmacharya"
+approved_at: "2026-10-30"
+approved_sha256: "d7a2250a6a42079adbbfba3e3c9ac42de08217d1a566b17cd4c8439f30d2f714"
+---
 # Exploration storyboard — Task T-change-password-t756gw — TC-02: Wrong current password shows an error and keeps the user signed in
 > The frozen case (`snapshot-TSD.md`, beside this file) walked on the running app, one section
 > per step, a screenshot each. A task step of the `qa` kind: `lane done` refuses while this file
