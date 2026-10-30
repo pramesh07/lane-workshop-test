@@ -7,20 +7,16 @@ approved_at: ""
 planned_behaviors: ""
 ---
 ## Exec Plan — Task T-change-password-exw9h8
-> Authored during planning, before any code. ★GATE where this kind signs the plan — run `lane` and read the step: at `approve-plan` a DEV/SA approves via `lane approve` BEFORE any code (lane writes the stamp). When `lane` says there is no plan gate on this kind, this document is drafted and never signed, and the approved spec is what bounds it. Resolve all ambiguities first either way.
+> QA case TC-01: no plan gate on qa; the approved TEST-CASES.md bounds this plan. No TDD ledger (Tests: N/A).
 
 **Will build:** (mapped to each AC)
--
-**Approach:** high-level only — NOT implementation prescription
-**Boundaries & mocks:** (from the approved spec's Boundaries section) what's FAKED (network/external services, clock, randomness, filesystem) vs REAL. Each fake = an injected port. Boundaries non-empty ⇒ name the smoke AC that hits the real one in a realistic environment.
--
-**Behaviors (TDD order):** B-1 first (tracer bullet), then B-2, B-3 … ; include the `e2e` behavior
--
-**PR will contain:**
--
-**Open questions / ambiguities:** (MUST be resolved before execution)
--
-**Path:** L (lean, default) | R (rich)
-**Escalation signals hit (≥2 → R):** ambiguities≥3 · blast-radius≥3 · security · amendments≥2 · prior-fail · self-flag
-**If overriding R→L:** risk acknowledged here + SA co-signs Verification.
+- AC-5 e2e: a Cypress-driven STORYBOARD.md for the case, and, only after a PASS storyboard, the e2e spec `qa-automation/cypress/e2e/spec/change-password/tc01-full-journey.cy.ts`.
+**Approach:** explore the full change-password journey (change, stay on board, log out, old password rejected, new password accepted), black-box through the UI only. The storyboard is driven by a Cypress script (never playwright-cli). Toasts are judged by the Notifications region's `data-type`, never by text. Retries 0 so a flake fails loudly.
+**Boundaries & mocks:** nothing faked. The real running app at BASE_URL (http://localhost:5173) with its real backend; this track never boots the frontend, a database or a mock. The case registers its own fresh user, never the seeded or a shared account. The double-click case observes the change request with `cy.intercept` only to count calls, without stubbing it.
+**Behaviors (TDD order):** none (QA case, no B-N). Order: explore, storyboard PASS, then automate.
+**PR will contain:** STORYBOARD.md, and the spec `tc01-full-journey.cy.ts` once the storyboard passes.
+**Open questions / ambiguities:**
+- none (BASE_URL http://localhost:5173 is reachable; storyboard explored PASS).
+**Path:** L (lean, default)
+**Escalation signals hit (≥2 → R):** none
 - [ ] Refactor pass done (on green; tests unchanged) — before PR
