@@ -95,3 +95,14 @@ def test_wildcard_characters_match_literally_and_input_is_trimmed(
     assert titles("_") == ["snake_case name"]
     assert titles("\\") == ["back\\slash"]
     assert titles(" bug ") == ["bug report"]
+
+
+def test_query_length_limit_and_sql_metacharacters(clean_tasks, auth_headers):
+    _seed(("O'Brien; DROP TABLE tasks", None))
+
+    assert _search(auth_headers, "a" * 201).status_code == 422
+    assert _search(auth_headers, "a" * 200).status_code == 200
+
+    res = _search(auth_headers, "O'Brien; DROP")
+    assert res.status_code == 200
+    assert [t["title"] for t in res.json()] == ["O'Brien; DROP TABLE tasks"]
