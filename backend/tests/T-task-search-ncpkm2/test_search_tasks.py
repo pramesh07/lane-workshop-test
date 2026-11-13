@@ -127,3 +127,11 @@ def test_filtered_results_keep_order_and_shape(clean_tasks, auth_headers):
     assert filtered == [t for t in full if t["title"].startswith("match")]
     assert set(filtered[0]) == set(full[0])
 
+
+
+def test_matches_a_term_in_the_middle_of_a_word(clean_tasks, auth_headers):
+    _seed(("Fix Login bug", None), ("Other", "nothing"))
+
+    res = _search(auth_headers, "ogi")
+
+    assert [t["title"] for t in res.json()] == ["Fix Login bug"]
