@@ -1,3 +1,8 @@
+---
+approved_by: "Pramesh Karmacharya"
+approved_at: "2026-11-13"
+approved_sha256: "88b7b84093cc964f611a01c478f1c907e354249d5c34f5cc666d1197b7f7a41d"
+---
 ## Verification — Task T-task-search-ncpkm2 — 2026-11-13
 > Critic anchored to the frozen story snapshot (the external spec — `snapshot-TSD.md`), NOT to the code. ★GATE: owner confirms/dismisses every flag.
 
