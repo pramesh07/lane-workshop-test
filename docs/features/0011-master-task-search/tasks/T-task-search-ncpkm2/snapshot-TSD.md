@@ -1,0 +1,9 @@
+## TSD S-0011.01 — Search tasks by title or description through the API  (PRD §S-0011.01)
+| Aspect | Spec |
+|--------|------|
+| Interfaces | `GET /api/tasks` gains one optional query parameter `q` (string, max 200 characters). Response stays a JSON list of task objects with the existing shape. A `q` over 200 characters yields `422`. No other route changes; the CSV export is unchanged and ignores search. |
+| Data / State | No schema change, no new fields, no new state. Read-only. |
+| Behavior | With a non-blank `q`, only tasks whose title or description contains the trimmed term are returned. The match ignores letter case and is a substring match on either field. A task whose description is empty can still match on title. Blank, whitespace-only or absent `q` returns every task. No match returns `200` with `[]`. The characters `%`, `_` and `\` count as ordinary characters: `q=%` returns only tasks containing a literal `%`, and `q=a_c` does not match "abc". Matching tasks come back in the same order as the unfiltered list. Quote and semicolon characters in `q` never cause an error. |
+| Access | Any signed-in user, same as every task route. A missing or invalid access token returns `401`, with or without `q`. |
+| Boundaries | The relational database (not ours to own). No clock, randomness, or filesystem use. |
+| Tests | unit: none (no logic separable from the database). integration (backend, real database, through the HTTP interface): title-only match, description-only match, case-insensitivity, substring in the middle of a word, no `q`, empty `q`, whitespace-only `q`, padded `q`, no-match empty list, literal `%`, `_` and `\`, quote and semicolon input, 201-character `q` gives `422`, ordering equals the unfiltered ordering, `401` without a token. smoke: one request with `q` against the real database through the running API returns only the matching tasks. |
