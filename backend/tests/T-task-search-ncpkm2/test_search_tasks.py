@@ -53,3 +53,22 @@ def test_matches_title_or_description_case_insensitively(clean_tasks, auth_heade
 
     assert res.status_code == 200
     assert sorted(t["title"] for t in res.json()) == ["Fix Login bug", "Write docs"]
+
+
+def test_blank_query_returns_everything_and_no_match_returns_empty(
+    clean_tasks, auth_headers
+):
+    _seed(("Alpha", None), ("Beta", "second"))
+
+    unfiltered = client.get("/api/tasks", headers=auth_headers)
+    assert unfiltered.status_code == 200
+    assert len(unfiltered.json()) == 2
+
+    for blank in ("", "   "):
+        res = _search(auth_headers, blank)
+        assert res.status_code == 200
+        assert res.json() == unfiltered.json()
+
+    none = _search(auth_headers, "zzz")
+    assert none.status_code == 200
+    assert none.json() == []
