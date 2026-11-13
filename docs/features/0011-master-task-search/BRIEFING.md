@@ -1,6 +1,7 @@
 ---
-approved_by: ""
-approved_at: ""
+approved_by: "Pramesh Karmacharya"
+approved_at: "2026-11-13"
+approved_sha256: "f0ccba907e1eec8967e6209f6a6895dbfa16842f55aa8eb01c7032ce95ea87a1"
 ---
 # Briefing 0011 — Master task search
 > Scratch pad — flesh the idea out before committing to a PRD.
