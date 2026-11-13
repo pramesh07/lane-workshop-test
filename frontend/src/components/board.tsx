@@ -210,35 +210,50 @@ export function Board({ userEmail, onChangePassword, onLogout }: BoardProps) {
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
-      <header className="flex items-center justify-between border-b px-4 py-3 sm:px-6">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-6">
         <div>
           <h1 className="text-lg font-semibold">TODO Board</h1>
           <p className="text-muted-foreground text-xs">
             {tasks.length} task{tasks.length === 1 ? "" : "s"}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <TaskSearch value={search} onChange={setSearch} />
           <span className="text-muted-foreground hidden text-xs sm:inline">{userEmail}</span>
           <Button variant="outline" onClick={handleExportCsv}>
             <Download className="size-4" /> Export CSV
           </Button>
           <Button onClick={() => openCreateDialog("todo")}>
-            <Plus className="size-4" /> New tasks
+            <Plus className="size-4" /> New task
           </Button>
-          <Button variant="ghost" onClick={() => setChangePasswordOpen(true)}>
-            <KeyRound className="size-4" /> Change password
-          </Button>
-          <Button variant="ghost" onClick={onLogout}>
-            <LogOut className="size-4" /> Log out
-          </Button>
+          <div className="flex items-center gap-1 border-l pl-2">
+            <Button variant="ghost" onClick={() => setChangePasswordOpen(true)}>
+              <KeyRound className="size-4" /> Change password
+            </Button>
+            <Button variant="ghost" onClick={onLogout}>
+              <LogOut className="size-4" /> Log out
+            </Button>
+          </div>
         </div>
       </header>
 
       <div className="flex-1 overflow-x-auto overflow-y-hidden px-4 py-4 sm:px-6">
         {loading ? (
-          <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
-            Loading tasks…
+          <div
+            role="status"
+            aria-label="Loading tasks"
+            className="flex h-full items-start gap-4"
+          >
+            {TASK_STATUSES.map((status) => (
+              <div
+                key={status}
+                className="bg-muted/40 flex w-72 shrink-0 animate-pulse flex-col gap-2 rounded-xl p-3 sm:w-80"
+              >
+                <div className="bg-muted h-4 w-24 rounded" />
+                <div className="bg-muted h-16 rounded-lg" />
+                <div className="bg-muted h-16 rounded-lg" />
+              </div>
+            ))}
           </div>
         ) : (
           <DndContext

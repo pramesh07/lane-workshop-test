@@ -32,9 +32,9 @@ export function TaskCard({ task, onEdit, onDelete, overlay }: TaskCardProps) {
       {...(overlay ? {} : attributes)}
       {...(overlay ? {} : listeners)}
       className={cn(
-        "group relative cursor-grab gap-3 py-3 shadow-sm active:cursor-grabbing",
+        "group relative cursor-grab gap-2.5 overflow-hidden py-3 shadow-sm active:cursor-grabbing",
         "transition-[translate,scale,box-shadow,opacity] duration-150 ease-out",
-        "hover:-translate-y-0.5 hover:shadow-md",
+        "hover:-translate-y-0.5 hover:shadow-md hover:ring-1 hover:ring-primary/20",
         isDragging && "opacity-40",
         overlay && "scale-[1.03] rotate-2 shadow-xl",
       )}
@@ -47,7 +47,7 @@ export function TaskCard({ task, onEdit, onDelete, overlay }: TaskCardProps) {
       <CardHeader className="pr-3 pl-4">
         <div className="flex items-start justify-between gap-2">
           <p className="text-sm font-medium leading-snug break-words">{task.title}</p>
-          <div className="flex shrink-0 gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+          <div className="flex shrink-0 gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
             <Button
               variant="ghost"
               size="icon"

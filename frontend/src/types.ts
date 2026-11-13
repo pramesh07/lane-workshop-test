@@ -40,6 +40,14 @@ export const STATUS_ACCENTS: Record<TaskStatus, string> = {
   done: "bg-emerald-500",
 }
 
+/** Soft column surface tint per status — keeps the four columns distinguishable at a glance. */
+export const STATUS_TINTS: Record<TaskStatus, string> = {
+  todo: "bg-slate-500/5",
+  in_progress: "bg-blue-500/5",
+  in_review: "bg-amber-500/5",
+  done: "bg-emerald-500/5",
+}
+
 export interface AuthUser {
   id: string
   email: string
