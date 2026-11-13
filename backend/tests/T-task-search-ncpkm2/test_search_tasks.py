@@ -106,3 +106,24 @@ def test_query_length_limit_and_sql_metacharacters(clean_tasks, auth_headers):
     res = _search(auth_headers, "O'Brien; DROP")
     assert res.status_code == 200
     assert [t["title"] for t in res.json()] == ["O'Brien; DROP TABLE tasks"]
+
+
+def test_filtered_results_keep_order_and_shape(clean_tasks, auth_headers):
+    db = SessionLocal()
+    db.add_all(
+        [
+            Task(title="match b", status=TaskStatus.DONE, position=2),
+            Task(title="match a", status=TaskStatus.TODO, position=2),
+            Task(title="match c", status=TaskStatus.TODO, position=1),
+            Task(title="other", status=TaskStatus.TODO, position=3),
+        ]
+    )
+    db.commit()
+    db.close()
+
+    full = client.get("/api/tasks", headers=auth_headers).json()
+    filtered = _search(auth_headers, "match").json()
+
+    assert filtered == [t for t in full if t["title"].startswith("match")]
+    assert set(filtered[0]) == set(full[0])
+
