@@ -18,6 +18,7 @@ import { ChangePasswordDialog } from "@/components/change-password-dialog"
 import { Column } from "@/components/column"
 import { DeleteTaskDialog } from "@/components/delete-task-dialog"
 import { TaskCard } from "@/components/task-card"
+import { TaskSearch } from "@/components/task-search"
 import { TaskDialog } from "@/components/task-dialog"
 import { useTasks } from "@/hooks/use-tasks"
 import { api } from "@/lib/api"
@@ -42,6 +43,9 @@ export function Board({ userEmail, onChangePassword, onLogout }: BoardProps) {
     tasks,
     loading,
     error,
+    search,
+    setSearch,
+    searching,
     createTask,
     updateTask,
     deleteTask,
@@ -214,6 +218,7 @@ export function Board({ userEmail, onChangePassword, onLogout }: BoardProps) {
           </p>
         </div>
         <div className="flex items-center gap-2">
+          <TaskSearch value={search} onChange={setSearch} />
           <span className="text-muted-foreground hidden text-xs sm:inline">{userEmail}</span>
           <Button variant="outline" onClick={handleExportCsv}>
             <Download className="size-4" /> Export CSV
@@ -244,6 +249,11 @@ export function Board({ userEmail, onChangePassword, onLogout }: BoardProps) {
             onDragEnd={handleDragEnd}
             onDragCancel={handleDragCancel}
           >
+            {searching && tasks.length === 0 && (
+              <p role="status" className="text-muted-foreground pb-3 text-sm">
+                No tasks match your search
+              </p>
+            )}
             <div className="flex h-full items-start gap-4">
               {TASK_STATUSES.map((status) => (
                 <Column

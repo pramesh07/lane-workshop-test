@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 
 import { api } from "@/lib/api"
 import type { Task, TaskCreateInput, TaskStatus, TaskUpdateInput } from "@/types"
+
+const SEARCH_DEBOUNCE_MS = 300
 
 function errorMessage(err: unknown, fallback: string): string {
   return err instanceof Error ? err.message : fallback
@@ -13,15 +15,31 @@ export function useTasks() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
+  const [search, setSearch] = useState("")
+  const [query, setQuery] = useState("")
+  const queryRef = useRef("")
+  const hasLoaded = useRef(false)
+  const latestRequest = useRef(0)
+
   const loadTasks = useCallback(async () => {
+    const request = ++latestRequest.current
     try {
-      setLoading(true)
+      // Only the first load swaps the board for a loading state, so the search input keeps focus.
+      if (!hasLoaded.current) setLoading(true)
       setError(null)
-      setTasks(await api.listTasks())
+      const result = await api.listTasks(queryRef.current || undefined)
+      if (request !== latestRequest.current) return
+      setTasks(result)
+      hasLoaded.current = true
     } catch (err) {
-      setError(errorMessage(err, "Failed to load tasks"))
+      if (request !== latestRequest.current) return
+      if (hasLoaded.current) {
+        toast.error(errorMessage(err, "Failed to load tasks"))
+      } else {
+        setError(errorMessage(err, "Failed to load tasks"))
+      }
     } finally {
-      setLoading(false)
+      if (request === latestRequest.current) setLoading(false)
     }
   }, [])
 
@@ -29,29 +47,43 @@ export function useTasks() {
     loadTasks()
   }, [loadTasks])
 
+  // Debounce the typed text; reload once the trimmed term has settled on a new value.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const next = search.trim()
+      if (next === queryRef.current) return
+      queryRef.current = next
+      setQuery(next)
+      loadTasks()
+    }, SEARCH_DEBOUNCE_MS)
+    return () => clearTimeout(timer)
+  }, [search, loadTasks])
+
   const createTask = useCallback(async (input: TaskCreateInput) => {
     try {
       const task = await api.createTask(input)
-      setTasks((prev) => [...prev, task])
+      if (queryRef.current) await loadTasks()
+      else setTasks((prev) => [...prev, task])
       toast.success("Task created")
       return task
     } catch (err) {
       toast.error(errorMessage(err, "Failed to create task"))
       throw err
     }
-  }, [])
+  }, [loadTasks])
 
   const updateTask = useCallback(async (id: string, input: TaskUpdateInput) => {
     try {
       const task = await api.updateTask(id, input)
-      setTasks((prev) => prev.map((t) => (t.id === id ? task : t)))
+      if (queryRef.current) await loadTasks()
+      else setTasks((prev) => prev.map((t) => (t.id === id ? task : t)))
       toast.success("Task updated")
       return task
     } catch (err) {
       toast.error(errorMessage(err, "Failed to update task"))
       throw err
     }
-  }, [])
+  }, [loadTasks])
 
   const deleteTask = useCallback(
     async (id: string) => {
@@ -103,6 +135,9 @@ export function useTasks() {
     tasks,
     loading,
     error,
+    search,
+    setSearch,
+    searching: query !== "",
     createTask,
     updateTask,
     deleteTask,

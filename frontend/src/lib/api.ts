@@ -176,7 +176,8 @@ export const api = {
 
   me: () => request<AuthUser>("/api/auth/me"),
 
-  listTasks: () => request<Task[]>("/api/tasks"),
+  listTasks: (query?: string) =>
+    request<Task[]>(query ? `/api/tasks?${new URLSearchParams({ q: query })}` : "/api/tasks"),
 
   createTask: (input: TaskCreateInput) =>
     request<Task>("/api/tasks", {
