@@ -72,3 +72,26 @@ def test_blank_query_returns_everything_and_no_match_returns_empty(
     none = _search(auth_headers, "zzz")
     assert none.status_code == 200
     assert none.json() == []
+
+
+def test_wildcard_characters_match_literally_and_input_is_trimmed(
+    clean_tasks, auth_headers
+):
+    _seed(
+        ("100% done", None),
+        ("snake_case name", None),
+        ("abc", None),
+        ("back\\slash", None),
+        ("bug report", None),
+    )
+
+    def titles(q):
+        res = _search(auth_headers, q)
+        assert res.status_code == 200
+        return [t["title"] for t in res.json()]
+
+    assert titles("%") == ["100% done"]
+    assert titles("a_c") == []
+    assert titles("_") == ["snake_case name"]
+    assert titles("\\") == ["back\\slash"]
+    assert titles(" bug ") == ["bug report"]
