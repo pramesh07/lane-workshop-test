@@ -14,9 +14,9 @@
 - Then: `200` with exactly the first two tasks (title-only and description-only match, case-insensitive)
 
 ## B-2: AC-2 [behavior]: Absent, empty or whitespace-only `q` returns the full unfiltered list; a term with no matches returns `200` with `[]`.
-- Given:
-- When:
-- Then:
+- Given: tasks "Alpha" and "Beta" exist
+- When: a signed-in user lists tasks with no `q`, `q=`, `q=   `, or `q=zzz`
+- Then: the first three return both tasks; `q=zzz` returns `200` with `[]`
 
 ## B-3: AC-3 [behavior]: `%`, `_` and `\` in `q` match only themselves (`q=%` does not return every task, `q=a_c` does not match "abc"); padded input such as `q=%20bug%20` behaves as `q=bug`.
 - Given:

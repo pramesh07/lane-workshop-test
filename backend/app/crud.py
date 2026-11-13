@@ -11,8 +11,9 @@ from app.schemas import TaskCreate, TaskMove, TaskUpdate
 
 def get_tasks(db: Session, q: str | None = None) -> list[Task]:
     stmt = select(Task).order_by(Task.status, Task.position)
-    if q:
-        pattern = f"%{q}%"
+    term = (q or "").strip()
+    if term:
+        pattern = f"%{term}%"
         stmt = stmt.where(or_(Task.title.ilike(pattern), Task.description.ilike(pattern)))
     return list(db.execute(stmt).scalars().all())
 
