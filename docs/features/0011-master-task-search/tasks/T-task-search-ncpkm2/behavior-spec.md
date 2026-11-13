@@ -29,13 +29,13 @@
 - Then: 201 characters gives `422`; 200 characters gives `200`; the quote/semicolon search returns that task with `200`
 
 ## B-5: AC-5 [behavior]: Matching tasks keep the unfiltered ordering and the existing response shape.
-- Given:
-- When:
-- Then:
+- Given: tasks across statuses and positions, three titled "match ..." and one "other"
+- When: a signed-in user searches `q=match`
+- Then: the result equals the unfiltered list restricted to the matching tasks (same order, same fields)
 
 ## Invariants & non-functional ACs (NOT RED→GREEN cycles)
 > Not standalone behaviors to drive. An invariant usually holds as a property of a
 > behavior above (state which) or is locked by a guard test recorded off-ledger with
 > `lane red --regression`. Non-functional ACs are validated out-of-band (load test, etc.).
-- AC-6 [invariant]: `GET /api/tasks?q=...` without a valid Bearer token returns `401`. — coverage:
+- AC-6 [invariant]: `GET /api/tasks?q=...` without a valid Bearer token returns `401`. — coverage: regression guard `test_search_requires_authentication` (off-ledger)
 
