@@ -24,9 +24,9 @@
 - Then: `%` returns only "100% done"; `a_c` returns nothing; `_` returns only "snake_case name"; `\` returns only "back\\slash"; the padded `bug` returns only "bug report"
 
 ## B-4: AC-4 [behavior]: A `q` longer than 200 characters is rejected with `422`; quote and semicolon characters in `q` return `200` without error.
-- Given:
-- When:
-- Then:
+- Given: a task "O'Brien; DROP TABLE tasks" exists
+- When: a signed-in user searches with a 201-character `q`, a 200-character `q`, and `q=O'Brien; DROP`
+- Then: 201 characters gives `422`; 200 characters gives `200`; the quote/semicolon search returns that task with `200`
 
 ## B-5: AC-5 [behavior]: Matching tasks keep the unfiltered ordering and the existing response shape.
 - Given:

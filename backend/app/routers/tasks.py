@@ -2,7 +2,7 @@ import csv
 import io
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
@@ -26,7 +26,7 @@ def _get_task_or_404(db: Session, task_id: uuid.UUID):
 
 
 @router.get("", response_model=list[TaskOut])
-def list_tasks(q: str | None = None, db: Session = Depends(get_db)):
+def list_tasks(q: str | None = Query(default=None, max_length=200), db: Session = Depends(get_db)):
     return crud.get_tasks(db, q)
 
 
