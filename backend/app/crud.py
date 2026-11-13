@@ -13,8 +13,14 @@ def get_tasks(db: Session, q: str | None = None) -> list[Task]:
     stmt = select(Task).order_by(Task.status, Task.position)
     term = (q or "").strip()
     if term:
-        pattern = f"%{term}%"
-        stmt = stmt.where(or_(Task.title.ilike(pattern), Task.description.ilike(pattern)))
+        escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        pattern = f"%{escaped}%"
+        stmt = stmt.where(
+            or_(
+                Task.title.ilike(pattern, escape="\\"),
+                Task.description.ilike(pattern, escape="\\"),
+            )
+        )
     return list(db.execute(stmt).scalars().all())
 
 

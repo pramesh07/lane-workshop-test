@@ -19,9 +19,9 @@
 - Then: the first three return both tasks; `q=zzz` returns `200` with `[]`
 
 ## B-3: AC-3 [behavior]: `%`, `_` and `\` in `q` match only themselves (`q=%` does not return every task, `q=a_c` does not match "abc"); padded input such as `q=%20bug%20` behaves as `q=bug`.
-- Given:
-- When:
-- Then:
+- Given: tasks "100% done", "snake_case name", "abc", "back\\slash", "bug report"
+- When: a signed-in user searches `q=%`, `q=a_c`, `q=_`, `q=\`, and `q=%20bug%20`
+- Then: `%` returns only "100% done"; `a_c` returns nothing; `_` returns only "snake_case name"; `\` returns only "back\\slash"; the padded `bug` returns only "bug report"
 
 ## B-4: AC-4 [behavior]: A `q` longer than 200 characters is rejected with `422`; quote and semicolon characters in `q` return `200` without error.
 - Given:
