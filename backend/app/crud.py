@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -9,8 +9,11 @@ from app.models import RefreshToken, Task, TaskStatus, User
 from app.schemas import TaskCreate, TaskMove, TaskUpdate
 
 
-def get_tasks(db: Session) -> list[Task]:
+def get_tasks(db: Session, q: str | None = None) -> list[Task]:
     stmt = select(Task).order_by(Task.status, Task.position)
+    if q:
+        pattern = f"%{q}%"
+        stmt = stmt.where(or_(Task.title.ilike(pattern), Task.description.ilike(pattern)))
     return list(db.execute(stmt).scalars().all())
 
 

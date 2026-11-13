@@ -9,9 +9,9 @@
 > non-functional ACs are not RED→GREEN cycles — any are listed in their own section.
 
 ## B-1 (tracer bullet): AC-1 [behavior]: `GET /api/tasks?q=<term>` returns only tasks whose title or description contains the term, case-insensitively, as a substring (a title-only match and a description-only match are both returned).
-- Given:
-- When:
-- Then:
+- Given: tasks "Fix Login bug" (no description), "Write docs" with description "mentions the LOGIN page", and "Unrelated" with description "nothing"
+- When: a signed-in user requests `GET /api/tasks?q=login`
+- Then: `200` with exactly the first two tasks (title-only and description-only match, case-insensitive)
 
 ## B-2: AC-2 [behavior]: Absent, empty or whitespace-only `q` returns the full unfiltered list; a term with no matches returns `200` with `[]`.
 - Given:
