@@ -1,0 +1,41 @@
+# Behavior Spec — T-task-search-ncpkm2: Search tasks by title or description through the API
+> Source: task card ACs + docs/features/0011-master-task-search/tasks/T-task-search-ncpkm2/snapshot-TSD.md
+> One test at a time. B-1 = tracer bullet. Never write B-N+1 before B-N is GREEN.
+> Fill a behavior's Given/When/Then JUST BEFORE you `lane red` it — `lane red` checks
+> only the behavior it's about to prove, so later B-N may stay stubs until their turn.
+> B-N below seed from the card's drivable ACs (behavior / e2e) — a starting point, not
+> final. One AC may be several behaviors (split it); the Critic may surface more (add
+> them). B-numbering is the Coordinator's, not fixed by AC count. Invariant /
+> non-functional ACs are not RED→GREEN cycles — any are listed in their own section.
+
+## B-1 (tracer bullet): AC-1 [behavior]: `GET /api/tasks?q=<term>` returns only tasks whose title or description contains the term, case-insensitively, as a substring (a title-only match and a description-only match are both returned).
+- Given:
+- When:
+- Then:
+
+## B-2: AC-2 [behavior]: Absent, empty or whitespace-only `q` returns the full unfiltered list; a term with no matches returns `200` with `[]`.
+- Given:
+- When:
+- Then:
+
+## B-3: AC-3 [behavior]: `%`, `_` and `\` in `q` match only themselves (`q=%` does not return every task, `q=a_c` does not match "abc"); padded input such as `q=%20bug%20` behaves as `q=bug`.
+- Given:
+- When:
+- Then:
+
+## B-4: AC-4 [behavior]: A `q` longer than 200 characters is rejected with `422`; quote and semicolon characters in `q` return `200` without error.
+- Given:
+- When:
+- Then:
+
+## B-5: AC-5 [behavior]: Matching tasks keep the unfiltered ordering and the existing response shape.
+- Given:
+- When:
+- Then:
+
+## Invariants & non-functional ACs (NOT RED→GREEN cycles)
+> Not standalone behaviors to drive. An invariant usually holds as a property of a
+> behavior above (state which) or is locked by a guard test recorded off-ledger with
+> `lane red --regression`. Non-functional ACs are validated out-of-band (load test, etc.).
+- AC-6 [invariant]: `GET /api/tasks?q=...` without a valid Bearer token returns `401`. — coverage:
+
