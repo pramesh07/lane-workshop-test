@@ -1,3 +1,8 @@
+---
+approved_by: "Pramesh Karmacharya"
+approved_at: "2026-11-23"
+approved_sha256: "db25615eed62b501fdae45982f95e86ec7f679a940dbe8b7ab1aea3741045f24"
+---
 ## Verification — Task T-qa-task-search-tc-02 — 2026-11-23
 > The QA report of one case — gate 3, the task's only stamp. Copy to `verification.md` BEFORE
 > `lane review`. The stamp binds the storyboard through its sha256 below. How to fill and
@@ -24,7 +29,7 @@ $ cd qa-automation && ./run.sh
 ❌ **Missing:** none
 
 **Reviewer checklist:** (`lane approve` refuses while one is open)
-- [ ] Storyboard: Outcome PASS; step headings = the case's steps, verbatim, no extra steps; no duplicate steps; each step has a verdict; a screenshot for every step
+- [x] Storyboard: Outcome PASS; step headings = the case's steps, verbatim, no extra steps; no duplicate steps; each step has a verdict; a screenshot for every step
 - [x] Storyboard sha256 above = the committed file; the evidence list = the files in `exploration/`
 - [x] Every expected result is asserted, through the UI only (no `cy.request`)
 - [x] Asserted values come from the CASE, never from a storyboard "Saw" line
