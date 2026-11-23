@@ -11,16 +11,16 @@
 🧪 **Test runs** — the runner's report, pasted as printed (Cypress run summary), never retyped
 ```
 $ cd qa-automation && BASE_URL=http://localhost:5173 npm test cypress/e2e/spec/task-search/tc-01-search-filters-board.cy.ts
-    ✓ shows only the tasks containing the term, in title or description, ignoring case (2916ms)
+    ✓ shows only the tasks containing the term, in title or description, ignoring case (3088ms)
   1 passing (3s)
 
 $ cd qa-automation && BASE_URL=http://localhost:5173 npm test
     ✔  All specs passed!                        00:13        5        5        -        -        -
 ```
 
-⚠️ **Divergent:** none (else: what differs · shallow/deep)
+⚠️ **Divergent:** storyboard Step 3 and Step 4 screenshots are identical, and the Done column is cropped out of every screenshot (its 0 count is from the page text dump) · shallow
 
-❌ **Missing:** none (else: the step or expected result not asserted)
+❌ **Missing:** none
 
 **Reviewer checklist:** (`lane approve` refuses while one is open)
 - [ ] Storyboard: Outcome PASS; step headings = the case's steps, verbatim, no extra steps; no duplicate steps; each step has a verdict; a screenshot for every step
