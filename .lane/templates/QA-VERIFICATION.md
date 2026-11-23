@@ -6,16 +6,16 @@
 **Result:** clean | divergent | missing — one sentence a reviewer can act on
 **Case:** [S-NNNN.nn — TC-nn: case title](snapshot-TSD.md)
 **Storyboard:** [STORYBOARD.md](STORYBOARD.md) — Outcome PASS — sha256 64-hex
-**Test:** `e2e/…/tc-nn-….spec.ts`
+**Test:** `qa-automation/cypress/e2e/spec/…/tc-nn-….cy.ts`
 
-🧪 **Test runs** — the runner's report, pasted as printed (list reporter), never retyped
+🧪 **Test runs** — Cypress's report, pasted as printed, never retyped
 ```
-$ <command: this test alone>
-  ✓ <one line per test, as the runner printed it>
-  N passed (Ns)
+$ cd qa-automation && BASE_URL=<url> ./run.sh cypress/e2e/spec/…/tc-nn-….cy.ts
+  ✓ <one line per test, as Cypress printed it>
+  Tests: N  Passing: N  Failing: 0
 
-$ <command: whole e2e suite>
-  N passed (Ns)
+$ cd qa-automation && BASE_URL=<url> ./run.sh
+  ✔  All specs passed! <duration> N N 0 0 0
 ```
 
 ⚠️ **Divergent:** none (else: what differs · shallow/deep)
@@ -23,14 +23,14 @@ $ <command: whole e2e suite>
 ❌ **Missing:** none (else: the step or expected result not asserted)
 
 **Reviewer checklist:** (`lane approve` refuses while one is open)
-- [ ] Storyboard: Outcome PASS; step headings = the case's steps, verbatim, no extra steps; no duplicate steps; each step has a verdict; a UI case: a screenshot for every step — an API case: each step's request and response
-- [ ] Storyboard sha256 above = the committed file; the evidence list = the files in `exploration/` (an API case: none)
-- [ ] Every expected result is asserted, through the UI or public API only
+- [ ] Storyboard: Outcome PASS; step headings = the case's steps, verbatim, no extra steps; no duplicate steps; each step has a verdict; a screenshot for every step
+- [ ] Storyboard sha256 above = the committed file; the evidence list = the files in `exploration/`
+- [ ] Every expected result is asserted, through the UI only (no `cy.request`)
 - [ ] Asserted values come from the CASE, never from a storyboard "Saw" line
 - [ ] The test creates its own data
 - [ ] No product code changed
-- [ ] No fixed sleeps; user-facing selectors (role, label, text)
-- [ ] Passes alone AND with the whole e2e suite
+- [ ] No fixed `cy.wait(ms)`; Testing Library selectors (role, label); toasts read by role + `data-type`, never text
+- [ ] Passes alone AND with the whole Cypress suite
 
 **Removed checks:** none (else: the line — why it does not apply)
 
