@@ -25,6 +25,13 @@ const column = (name: string) => cy.findByRole('heading', { name }).parent().par
 const count = (name: string, n: number) =>
   cy.findByRole('heading', { name }).parent().parent().invoke('text').should('match', new RegExp(`^${name}\\s*${n}$`))
 
+// Cards a column renders: ARIA-marked sortable items (no CSS classes).
+const cards = (name: string) => column(name).find('[role="button"][aria-roledescription="sortable"]')
+const expectColumn = (name: string, n: number) => {
+  count(name, n)
+  cards(name).should('have.length', n)
+}
+
 describe('TC-01 search term filters the board', () => {
   it('shows only the tasks containing the term, in title or description, ignoring case', () => {
     const word = `alpha${Date.now().toString(36)}`
@@ -39,9 +46,10 @@ describe('TC-01 search term filters the board', () => {
 
     column('To Do').should('not.contain.text', 'Unrelated third')
     column('To Do').should('contain.text', titleMatch).and('contain.text', 'Plain title two')
-    count('To Do', 2)
-    count('In Progress', 0)
-    count('In Review', 0)
-    count('Done', 0)
+    cy.contains('Unrelated third').should('not.exist')
+    expectColumn('To Do', 2)
+    expectColumn('In Progress', 0)
+    expectColumn('In Review', 0)
+    expectColumn('Done', 0)
   })
 })
