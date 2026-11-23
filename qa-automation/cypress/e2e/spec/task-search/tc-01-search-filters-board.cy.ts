@@ -20,20 +20,28 @@ const addTask = (title: string, description: string) => {
   cy.contains(title).should('be.visible')
 }
 
+// A column = its heading's grandparent row plus the cards below it (3 levels up from the <h2>).
+const column = (name: string) => cy.findByRole('heading', { name }).parent().parent().parent()
+const count = (name: string, n: number) =>
+  cy.findByRole('heading', { name }).parent().parent().invoke('text').should('match', new RegExp(`^${name}\\s*${n}$`))
+
 describe('TC-01 search term filters the board', () => {
   it('shows only the tasks containing the term, in title or description, ignoring case', () => {
     const word = `alpha${Date.now().toString(36)}`
+    const titleMatch = `Title ${word} one`
     registerAndSignIn('tc01')
-    addTask(`Title ${word} one`, '')
+    addTask(titleMatch, '')
     addTask('Plain title two', `has ${word} in description`)
     addTask('Unrelated third', 'nothing here')
+    column('To Do').should('contain.text', titleMatch).and('contain.text', 'Plain title two').and('contain.text', 'Unrelated third')
 
     cy.findByLabelText('Search tasks').type(word.toUpperCase())
 
-    cy.contains('Unrelated third').should('not.exist')
-    cy.contains(`Title ${word} one`).should('be.visible')
-    cy.contains('Plain title two').should('be.visible')
-    cy.findByRole('heading', { name: 'To Do' }).parent().should('contain.text', '2')
-    cy.contains('2 tasks').should('be.visible')
+    column('To Do').should('not.contain.text', 'Unrelated third')
+    column('To Do').should('contain.text', titleMatch).and('contain.text', 'Plain title two')
+    count('To Do', 2)
+    count('In Progress', 0)
+    count('In Review', 0)
+    count('Done', 0)
   })
 })
