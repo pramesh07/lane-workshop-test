@@ -19,19 +19,19 @@ $ cd qa-automation && ./run.sh
     ✔  All specs passed!                        00:15        6        6        -        -        -
 ```
 
-⚠️ **Divergent:** none
+⚠️ **Divergent:** (shallow) storyboard Step 3 (the Expected) is screenshotted from the same screen as Step 2, so `03-…png` is byte-identical to `02-…png`; (shallow) Step 1's screenshot is scrolled to this run's two tasks on a shared board holding earlier runs' tasks. Deep: none.
 
 ❌ **Missing:** none
 
 **Reviewer checklist:** (`lane approve` refuses while one is open)
 - [ ] Storyboard: Outcome PASS; step headings = the case's steps, verbatim, no extra steps; no duplicate steps; each step has a verdict; a screenshot for every step
-- [ ] Storyboard sha256 above = the committed file; the evidence list = the files in `exploration/`
-- [ ] Every expected result is asserted, through the UI only (no `cy.request`)
-- [ ] Asserted values come from the CASE, never from a storyboard "Saw" line
-- [ ] The test creates its own data
-- [ ] No product code changed
-- [ ] No fixed `cy.wait(ms)`; Testing Library selectors (role, label); toasts read by role + `data-type`, never text
-- [ ] Passes alone AND with the whole Cypress suite
+- [x] Storyboard sha256 above = the committed file; the evidence list = the files in `exploration/`
+- [x] Every expected result is asserted, through the UI only (no `cy.request`)
+- [x] Asserted values come from the CASE, never from a storyboard "Saw" line
+- [x] The test creates its own data
+- [x] No product code changed
+- [x] No fixed `cy.wait(ms)`; Testing Library selectors (role, label); toasts read by role + `data-type`, never text
+- [x] Passes alone AND with the whole Cypress suite
 
 **Removed checks:** none
 
