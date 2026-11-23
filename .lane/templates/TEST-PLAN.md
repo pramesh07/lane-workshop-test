@@ -33,14 +33,14 @@ approved_at: ""
 ## Environment
 | What | Value |
 |------|-------|
-| App | <BASE_URL of the already-running build · Cypress never boots it> |
-| Browsers | <e.g. Chrome (headless)> |
+| App | <base URL · how it boots, one command> |
+| Browsers | <e.g. Chromium> |
 | Test data | <what each test creates for itself> |
-| Spec folder | <qa-automation/cypress/e2e/spec/<qa-slug>/> |
+| E2E folder | <e.g. e2e/checkout/> |
 
 ## Risks
 | Risk | Mitigation |
 |------|------------|
 | <what could make a test lie> | <the fix> |
 
-**Done when:** <one line, e.g. "every P1 case PASS and its Cypress spec green in CI">
+**Done when:** <one line, e.g. "every P1 case PASS and its e2e green in CI">

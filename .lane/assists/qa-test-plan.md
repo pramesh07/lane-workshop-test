@@ -44,8 +44,8 @@ reads `<full or minimal — reason>`, so the choice is always made and always si
 *Minimal plan:* keep the title, the Source PRD / Source TSD lines, the "already built?" boxes and
 **Answer:** line, the **Plan depth:** line and the note under it; DELETE everything below them
 (Summary through the **Done when:** line) — no placeholder may remain. Nothing else changes
-downstream: the cases cover EVERY story and AC of the source, and the storyboard / Cypress spec take the
-environment from `qa-automation/` (`BASE_URL`, its README) or ask. Then go straight to the closing line.
+downstream: the cases cover EVERY story and AC of the source, and the storyboard / e2e take the
+environment from the repo (its e2e config) or ask. Then go straight to the closing line.
 
 **4. The full plan.** Read the source PRD in full; do NOT open source files, unit tests or
 the technical design beyond its Source line. Fill the template's sections — nothing more:
@@ -55,8 +55,7 @@ the technical design beyond its Source line. Fill the template's sections — no
 - **Extra cases** — the negative and boundary cases the PRD implies but does not spell out
   (empty input, wrong role, the limit and one past it, a double submit), one bullet each.
 - **Environment** — the boot command and base URL, browsers, the data each test creates for
-  itself (never a hand-seeded database or a shared account), the spec folder
-  (`qa-automation/cypress/e2e/spec/<qa-slug>/`).
+  itself (never a hand-seeded database or a shared account), the e2e folder.
 - **Risks** — at most three rows: what could make a test lie (timing, selectors, shared state)
   and the fix. No generic risks ("bugs may exist").
 - **Done when** — one line.

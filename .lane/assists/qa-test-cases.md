@@ -80,8 +80,8 @@ dev breakdown assist does not apply. In the main checkout, on the integration br
    ## Task <T-ID> — TC-nn: <case title>
    **Case:** [TC-nn](../../TEST-CASES.md#tc-nn) · **Storyboard:** [STORYBOARD.md](STORYBOARD.md) · **Report:** [verification.md](verification.md)
    **Parent:** story S-<QA-NUM>.nn · QA feature <QA-NUM> · tests <SRC>
-   **Tests:** N/A — QA acceptance case: proof is the storyboard + the Cypress spec, signed in the QA report; the suite runs in CI
-   **Exec plan:** short and unsigned — how this case is explored, then (only after a PASS storyboard) automated: environment, test data, the Cypress spec to write later under `qa-automation/cypress/e2e/spec/`; no B-N behaviours (no TDD ledger on a QA case)
+   **Tests:** N/A — QA acceptance case: proof is the storyboard + the e2e, signed in the QA report; the e2e runs in CI
+   **Exec plan:** short and unsigned — how this case is explored, then (only after a PASS storyboard) automated: environment, test data, the e2e file to write later; no B-N behaviours (no TDD ledger on a QA case)
    ```
    A `manual` case: `**Tests:** N/A — manual test case: the storyboard is the record`.
 3. Each new `task.yaml` — read the signed plan's answer (its `**Answer:**` line):
