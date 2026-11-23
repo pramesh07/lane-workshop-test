@@ -1,0 +1,26 @@
+task_id: T-qa-task-search-tc-01
+# seq — display-only creation order within the feature (lane new card stamps max+1). The
+# task_id is a collision-proof random token with no inherent order; seq is what the board sorts
+# by, so humans see a stable 1,2,3 cadence. Not an identity — never gated on.
+seq: 1
+status: queued
+parent: 0013-qa-task-search
+# story — S-NNNN.nn: anchors the Critic's TSD snapshot (machine-read; the card's
+# prose Parent line is only a legacy fallback). lane start DIES if this is set but
+# no TSD resolves — a typo here must fail loudly, not silently skip the anchor.
+story: "S-0013.01"
+# depends_on — task IDs that must be done (landed in your base) before lane start/land
+# accept this task. Record it at creation: lane new card --depends-on T-A,T-B (validated +
+# committed with the scaffold). A hand edit here is uncommitted until you commit it — invisible
+# to task branches forked from HEAD, to lane land, and to teammates.
+depends_on: []
+# tests_mode — set automatically by `lane start` from the card's Tests: line.
+#   red-green : full TDD cycle enforced; lane verify replays RED→GREEN ledger.
+#   na        : no TDD ledger; lane verify + lane review skip test checks.
+#               Card must have `Tests: N/A — <reason>` to trigger this.
+#               Use `lane red --regression` inside red-green to commit a passing
+#               test outside the ledger (non-ledger guard, verify ignores it).
+#   refactor  : characterisation ledger (`Tests: refactor — <what stays green>`); lane red
+#               commits a PASSING anchor, lane verify replays pass→pass and requires a
+#               source change at GREEN.
+tests_mode: red-green
