@@ -1,3 +1,8 @@
+---
+approved_by: "Pramesh Karmacharya"
+approved_at: "2026-11-23"
+approved_sha256: "d6571cfaf5dfe6018b1c30c481bf96ec3e70b4566832f2cd15ace4a8c040e838"
+---
 # Exploration storyboard — Task T-qa-task-search-tc-01 — TC-01: Search term filters the board
 > The frozen case (`snapshot-TSD.md`) walked once, step by step — a screenshot for every step
 > Signed
