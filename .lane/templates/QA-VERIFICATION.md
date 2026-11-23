@@ -4,18 +4,18 @@
 > resolve it: `.lane/assists/qa-storyboard.md`, "After a PASS".
 
 **Result:** clean | divergent | missing — one sentence a reviewer can act on
-**Case:** [S-NNNN.nn — TC-nn: case title](../../TEST-CASES.md#tc-nn)
+**Case:** [S-NNNN.nn — TC-nn: case title](snapshot-TSD.md)
 **Storyboard:** [STORYBOARD.md](STORYBOARD.md) — Outcome PASS — sha256 64-hex
 **Test:** `qa-automation/cypress/e2e/spec/…/tc-nn-….cy.ts`
 
-🧪 **Test runs** — the runner's report, pasted as printed (Cypress run summary), never retyped
+🧪 **Test runs** — Cypress's report, pasted as printed, never retyped
 ```
-$ <command: this test alone>
-  ✓ <one line per test, as the runner printed it>
-  N passed (Ns)
+$ cd qa-automation && BASE_URL=<url> ./run.sh cypress/e2e/spec/…/tc-nn-….cy.ts
+  ✓ <one line per test, as Cypress printed it>
+  Tests: N  Passing: N  Failing: 0
 
-$ cd qa-automation && BASE_URL=… npm test
-  N passed (Ns)
+$ cd qa-automation && BASE_URL=<url> ./run.sh
+  ✔  All specs passed! <duration> N N 0 0 0
 ```
 
 ⚠️ **Divergent:** none (else: what differs · shallow/deep)
@@ -29,7 +29,7 @@ $ cd qa-automation && BASE_URL=… npm test
 - [ ] Asserted values come from the CASE, never from a storyboard "Saw" line
 - [ ] The test creates its own data
 - [ ] No product code changed
-- [ ] No fixed waits; user-facing selectors (role, label); toasts via `data-type`, never text
+- [ ] No fixed `cy.wait(ms)`; Testing Library selectors (role, label); toasts read by role + `data-type`, never text
 - [ ] Passes alone AND with the whole Cypress suite
 
 **Removed checks:** none (else: the line — why it does not apply)

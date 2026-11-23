@@ -28,19 +28,19 @@ approved_at: ""
 - <e.g. "empty email → error shown">
 
 **Not tested:**
-- <item — reason>
+- <item — reason; API-only stories go here: QA is UI-only, the dev backend tests own them>
 
 ## Environment
 | What | Value |
 |------|-------|
-| App | <BASE_URL of the already-running build · Cypress never boots it> |
-| Browsers | <e.g. Chrome (headless)> |
-| Test data | <what each test creates for itself> |
-| Spec folder | <qa-automation/cypress/e2e/spec/<qa-slug>/> |
+| App | <BASE_URL of the already-running build — qa-automation/ never boots the app> |
+| Browsers | <e.g. Chrome (default), Electron> |
+| Test data | <what each test creates for itself, e.g. a unique email per run> |
+| E2E folder | <e.g. qa-automation/cypress/e2e/spec/checkout/> |
 
 ## Risks
 | Risk | Mitigation |
 |------|------------|
 | <what could make a test lie> | <the fix> |
 
-**Done when:** <one line, e.g. "every P1 case PASS and its Cypress spec green in CI">
+**Done when:** <one line, e.g. "every P1 case PASS and its e2e green in CI">

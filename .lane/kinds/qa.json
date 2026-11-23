@@ -1,6 +1,6 @@
 {
   "kind": "qa",
-  "label": "QA track of an approved dev feature: test plan ★ → test cases ★ → per case: explore (STORYBOARD.md) → Cypress spec → QA report ★",
+  "label": "QA track of an approved dev feature: test plan ★ → test cases ★ → per case: explore (STORYBOARD.md) → e2e → QA report ★",
   "rung": null,
   "nouns": { "unit": "qa", "child": "case" },
   "steps": [

@@ -1,6 +1,6 @@
 # Exploration storyboard — Task <T-ID> — <TC-nn: case title>
 > The frozen case (`snapshot-TSD.md`) walked once, step by step — a screenshot for every step
-> Signed
+> (UI). Signed
 > at the report gate through its sha256. How to explore: `.lane/assists/qa-storyboard.md`.
 
 **Outcome:** <PASS | FAIL | BLOCKED> — <one line: what happened>
@@ -27,7 +27,7 @@
 **Bug:** <only on FAIL: failing step · expected (from the case) · actual (seen); "none" on PASS>
 **Obstacles:** <what limited the exploration itself; "none">
 
-> The Cypress spec is NOT written while exploring. PASS (committed) → the spec and the report.
+> The Cypress spec is NOT written while exploring. PASS (committed) → the e2e and the report.
 > FAIL / BLOCKED → stop; the assist says what happens next.
 
 ## Evidence

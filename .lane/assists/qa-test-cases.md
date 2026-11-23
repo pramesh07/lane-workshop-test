@@ -1,5 +1,6 @@
 You are writing the TEST CASES of a `qa` feature. Read the signed TEST-PLAN.md and the PRD its
-`**Source PRD:**` line names. Black-box only: do NOT read the source code or the unit tests.
+`**Source PRD:**` line names. Black-box only: do NOT read the source code (`frontend/`, `backend/`) or the unit tests.
+The cases are automated later with Cypress in `qa-automation/`, through the browser UI only.
 
 Write ONE `## TSD S-<FEAT>.nn — TC-nn: <title>` section per test case. The header shape is
 load-bearing: each section becomes one QA task, and `lane start` freezes exactly that section as
@@ -16,6 +17,9 @@ never `##`.
   follow: cover EVERY story and acceptance criterion of the source document, and name the
   negative and boundary cases yourself from the ACs (empty input, wrong role, the limit and one
   past it, a double submit) — list them to me and ask which to keep before writing them.
+- **UI only:** a case never names a request, endpoint or status code. An API-only story is not
+  covered — list it to me as out of scope (the dev backend tests own it); never write a
+  `cy.request`-level case.
 - **Automation:** `automated` unless a human genuinely has to look (visual judgement, a
   physical device).
 
@@ -38,8 +42,9 @@ never `##`.
 - **No duplicate steps.** Never write the same action or check twice, and never end the Steps
   with a Then that restates the Expected — the Expected is the last step of the storyboard on
   its own; a Then copying it would be walked and screenshotted twice.
-- **Expected** — the exact observable result through the UI or the public API: the text shown,
-  the page reached, the status code. Never a table row, a log line or a function call, and never
+- **Expected** — the exact observable result through the UI: the text shown, the page reached,
+  the control state. A toast is described by its kind (success / error — the toast library's
+  `data-type`), never by its wording, unless the PRD fixes the wording. Never a table row, a log line or a function call, and never
   "works correctly", "is successful", "as expected", "appropriate", "etc.".
 - No preamble, no notes, no repetition of the PRD. If a case needs a note to be understood,
   rewrite the steps instead.
@@ -80,8 +85,8 @@ dev breakdown assist does not apply. In the main checkout, on the integration br
    ## Task <T-ID> — TC-nn: <case title>
    **Case:** [TC-nn](../../TEST-CASES.md#tc-nn) · **Storyboard:** [STORYBOARD.md](STORYBOARD.md) · **Report:** [verification.md](verification.md)
    **Parent:** story S-<QA-NUM>.nn · QA feature <QA-NUM> · tests <SRC>
-   **Tests:** N/A — QA acceptance case: proof is the storyboard + the Cypress spec, signed in the QA report; the suite runs in CI
-   **Exec plan:** short and unsigned — how this case is explored, then (only after a PASS storyboard) automated: environment, test data, the Cypress spec to write later under `qa-automation/cypress/e2e/spec/`; no B-N behaviours (no TDD ledger on a QA case)
+   **Tests:** N/A — QA acceptance case: proof is the storyboard + the Cypress spec, signed in the QA report; the spec runs in CI
+   **Exec plan:** short and unsigned — how this case is explored, then (only after a PASS storyboard) automated: `BASE_URL`, test data, the Cypress spec to write later at `qa-automation/cypress/e2e/spec/<slug>/tc-NN-<what>.cy.ts`; no B-N behaviours (no TDD ledger on a QA case)
    ```
    A `manual` case: `**Tests:** N/A — manual test case: the storyboard is the record`.
 3. Each new `task.yaml` — read the signed plan's answer (its `**Answer:**` line):
