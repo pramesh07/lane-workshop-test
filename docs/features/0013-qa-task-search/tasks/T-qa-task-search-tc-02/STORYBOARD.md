@@ -1,3 +1,8 @@
+---
+approved_by: "Pramesh Karmacharya"
+approved_at: "2026-11-23"
+approved_sha256: "7c1c69c2b449cee9ecb3cd0f431cbf6790bd40cf8125f09f9ed3b743e43f9869"
+---
 # Exploration storyboard — Task T-qa-task-search-tc-02 — TC-02: No match shows the no-results message
 > The frozen case (`snapshot-TSD.md`) walked once, step by step — a screenshot for every step
 > (UI). Signed
