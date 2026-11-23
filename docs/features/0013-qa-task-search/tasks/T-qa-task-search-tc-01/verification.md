@@ -11,26 +11,26 @@
 🧪 **Test runs** — the runner's report, pasted as printed (Cypress run summary), never retyped
 ```
 $ cd qa-automation && BASE_URL=http://localhost:5173 npm test cypress/e2e/spec/task-search/tc-01-search-filters-board.cy.ts
-    ✓ shows only the tasks containing the term, in title or description, ignoring case (3088ms)
+    ✓ shows only the tasks containing the term, in title or description, ignoring case (3018ms)
   1 passing (3s)
 
 $ cd qa-automation && BASE_URL=http://localhost:5173 npm test
     ✔  All specs passed!                        00:13        5        5        -        -        -
 ```
 
-⚠️ **Divergent:** storyboard Step 3 and Step 4 screenshots are identical, and the Done column is cropped out of every screenshot (its 0 count is from the page text dump) · shallow
+⚠️ **Divergent:** storyboard Step 4 (the Expected) repeats Step 3's screenshot, and the Done column is cropped from every screenshot (its 0 is from the page text dump) · shallow — the storyboard is stamped, so it was not redone
 
-❌ **Missing:** none
+❌ **Missing:** none (round 1 gaps — exact column counts, column membership, rendered card count, board-wide absence — now asserted; the last fix was not re-run through a Critic)
 
 **Reviewer checklist:** (`lane approve` refuses while one is open)
 - [ ] Storyboard: Outcome PASS; step headings = the case's steps, verbatim, no extra steps; no duplicate steps; each step has a verdict; a screenshot for every step
-- [ ] Storyboard sha256 above = the committed file; the evidence list = the files in `exploration/`
+- [x] Storyboard sha256 above = the committed file; the evidence list = the files in `exploration/`
 - [ ] Every expected result is asserted, through the UI only (no `cy.request`)
-- [ ] Asserted values come from the CASE, never from a storyboard "Saw" line
-- [ ] The test creates its own data
-- [ ] No product code changed
-- [ ] No fixed waits; user-facing selectors (role, label); toasts via `data-type`, never text
-- [ ] Passes alone AND with the whole Cypress suite
+- [x] Asserted values come from the CASE, never from a storyboard "Saw" line
+- [x] The test creates its own data
+- [x] No product code changed
+- [x] No fixed waits; user-facing selectors (role, label); toasts via `data-type`, never text
+- [x] Passes alone AND with the whole Cypress suite
 
 **Removed checks:** none (else: the line — why it does not apply)
 
