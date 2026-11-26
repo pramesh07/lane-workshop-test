@@ -1,11 +1,5 @@
-## Task T-qa-qa-change-password-tc-07 — <title>
-**Parent:** story S-0014.nn · feature 0014 (docs/features/0014-qa-qa-change-password/ — its TEST-PLAN.md + TEST-CASES.md)
-**Slice:** a complete observable behavior end-to-end + tests (full vertical — a disconnected layer = smell)
-**Acceptance criteria:** (tag each `behavior`/`invariant`/`non-functional`/`e2e`; behavior ACs = observable outcome through an interface — NO "calls X / saves to table Y / uses lib Z")
-- [ ] AC-1 [behavior]: <observable outcome through interface>
-**End-to-end AC:** AC-<n> [e2e] — reachable through the running app (required: green component/unit ≠ reachable)
-**Tests:** AC-1  ← ordered; first = tracer bullet
-<!-- exception: Tests: N/A — reason: config | scaffolding | spike | tooling | integration.  Tests: refactor — <what stays green> for behaviour-preserving work (lane proves pass→pass) -->
-**Test scope:** tests/T-qa-qa-change-password-tc-07/   ← documentation: where this task's OWN tests live. Scope is NOT configured — red/green scope to the changed test files and `verify` derives it from the RED commits (ADR-0002); `review` runs the FULL suite. This line is a human pointer only.
-<!-- approval: written by `lane approve` as frontmatter (approved_by/at/sha256) after a human confirms — never hand-edit -->
-**Done =** reviewable PR, all tests pass, links to chain. One PR per task (default).
+## Task T-qa-qa-change-password-tc-07 — TC-07: New password same as current blocked before request
+**Case:** [TC-07](../../TEST-CASES.md) · **Storyboard:** [STORYBOARD.md](STORYBOARD.md) · **Report:** [verification.md](verification.md)
+**Parent:** story S-0014.07 · QA feature 0014 · tests 0005-enhancement-change-password
+**Tests:** N/A — QA acceptance case: proof is the storyboard + the e2e, signed in the QA report; the e2e runs in CI
+**Exec plan:** short and unsigned — how this case is explored, then (only after a PASS storyboard) automated: environment, test data, the e2e file to write later; no B-N behaviours (no TDD ledger on a QA case)
