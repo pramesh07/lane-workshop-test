@@ -3,47 +3,47 @@
 > (UI). Signed
 > at the report gate through its sha256. How to explore: `.lane/assists/qa-storyboard.md`.
 
-**Outcome:** FAIL — step 2: typing `beta` showed 6 tasks, not the one matching task; the board holds 52 tasks from earlier runs and other users, so the case's "three tasks, one with `beta`" setup cannot hold.
+**Outcome:** PASS — with a clean board and three tasks (one containing `beta`), typing `beta` showed one task, and the clear control emptied the input, disappeared, and brought all three tasks back.
 **Case:** [TC-03](../../TEST-CASES.md#tc-03) · **Report:** [verification.md](verification.md)
 **Type:** UI
-**Explored-At:** da33382919ad2abe7a561f30e186a77c4a5507f5 (check/qa-feedbacks)
+**Explored-At:** 4aa289d8f88b8c88811bc4d8dc57735d4625df74 (check/qa-feedbacks)
 **Source:** 0011-master-task-search — dev tasks landed: none — already built
 **Environment:** http://localhost:5173 · Electron 41.7.0 (Chrome crashes in this environment) · 1000x660 · Claude Code agent + Cypress 16.1.1
 
 ## Step 1 — Given I am signed in on the board and the search input is empty, with no clear control shown
-**Did:** registered a fresh user (unique email), created three tasks (one containing `beta`), left the search input empty.
-**Saw:** board header reads "52 tasks"; search box shows its placeholder "Search tasks" with no clear (X) control; the To Do column lists 52 tasks, mostly not created in this run.
+**Did:** deleted every task on the shared board first (at the user's request), registered a fresh user (unique email), created three tasks (one containing `beta`), left the search input empty.
+**Saw:** board header "3 tasks"; To Do lists "Alpha …", "Beta… beta", "Gamma …"; the search box shows its placeholder "Search tasks" with no clear (X) control.
 **Verdict:** pass
 ![step 1](exploration/01-board-empty-search.png)
 
 ## Step 2 — When I type `beta` in the search input and the board shows only the one matching task
 **Did:** typed `beta` in the search input.
-**Saw:** header reads "6 tasks"; To Do shows 6 cards (five titled "Beta <timestamp>" from earlier runs, plus this run's); a clear (X) control appeared in the input. Expected exactly one matching task.
-**Verdict:** fail
+**Saw:** header "1 task"; To Do shows only the card "Beta… beta"; a clear (X) control appeared in the input.
+**Verdict:** pass
 ![step 2](exploration/02-typed-beta-one-match.png)
 
 ## Step 3 — And I click the clear control
 **Did:** clicked the clear (X) control in the search input.
-**Saw:** the input emptied and the X disappeared; in this frame the board still showed the 6 filtered cards.
+**Saw:** the input emptied and the X disappeared; in this frame (taken right after the click) the board still showed the one filtered card.
 **Verdict:** pass
 ![step 3](exploration/03-clicked-clear.png)
 
 ## Step 4 — Expected: the search input is empty, the clear control is no longer shown, and all three tasks are shown again.
 **Did:** waited half a second after the click and looked at the board.
-**Saw:** input empty (placeholder), no clear control, header "52 tasks", To Do lists all 52 tasks again; the board never held "three" tasks, so the literal "all three tasks" is not true.
-**Verdict:** fail
+**Saw:** input empty (placeholder), no clear control, header "3 tasks", To Do lists "Alpha …", "Beta… beta" and "Gamma …" again.
+**Verdict:** pass
 ![step 4](exploration/04-expected-board-restored.png)
 
 ## If not PASS
-**Classification:** case — PRODUCT.md says all users share one implicit workspace with no per-user isolation, so a new user's board is never just their three tasks, and the fixed word `beta` collides with tasks from earlier runs; the case's setup and counts cannot hold.
-**Bug:** none in the product. Failing steps 2 and 4 · expected (from the case): only the one `beta` task shown, then "all three tasks" restored · actual: 6 tasks shown for `beta`, then 52 restored. The clear control itself behaved correctly (input emptied, X gone, filter lifted).
-**Obstacles:** Chrome crashed with "* is not a valid URL" even on the project's own smoke spec, so the run used Electron. Cypress records no trace. The screenshot right after the click (step 3) still showed the 6 filtered cards; the board had restored by the next frame. QA to amend the case: unique per-run search word, and counts relative to the tasks the run created.
+**Classification:** —
+**Bug:** none
+**Obstacles:** none that affect the verdict. Chrome crashed with "* is not a valid URL" even on the project's own smoke spec, so the run used Electron. Cypress records no trace. The board is a shared workspace, so all existing tasks were deleted through the UI before this run; the earlier FAIL run on a 52-task board is replaced by this one. The step 3 frame was taken right after the click, before the board re-rendered; step 4 shows it restored. An e2e must wait for the board to restore (assert, don't snapshot immediately).
 
 ## Evidence
 [video](exploration/video.mp4) (Cypress records no trace)
 
-- `exploration/01-board-empty-search.png` — sha256 `28c5767679317932ac72fcfef9c9e0e9c9c44f207e49a3729b1474afe2fb9263`
-- `exploration/02-typed-beta-one-match.png` — sha256 `eef2cbe05c57242637285c92d2cc3ab44c2da66d2ad1eb2fa83dc3804a100497`
-- `exploration/03-clicked-clear.png` — sha256 `6ecadd89e125ab5c03ce34c161d5ed2410a7051540b1b049420dca1a593c1bbf`
-- `exploration/04-expected-board-restored.png` — sha256 `28c5767679317932ac72fcfef9c9e0e9c9c44f207e49a3729b1474afe2fb9263`
-- `exploration/video.mp4` — sha256 `2b101f84831a7c31c45a6f83dc09d7810836d9677ae75a35297db4b38270c128`
+- `exploration/01-board-empty-search.png` — sha256 `427981b701e5e9efda98611dc6a2728ac154ee31860c80f6627c2d6152c2fa2c`
+- `exploration/02-typed-beta-one-match.png` — sha256 `12d8be0c5f57beba669f9794bbe6a021defc86d90f7472ac138f88fcee1c0d47`
+- `exploration/03-clicked-clear.png` — sha256 `da5bb6669c96493c66ed7ffc7a4d2e6238da77d672cdcab137aadc2ce7a84ca0`
+- `exploration/04-expected-board-restored.png` — sha256 `427981b701e5e9efda98611dc6a2728ac154ee31860c80f6627c2d6152c2fa2c`
+- `exploration/video.mp4` — sha256 `fc090c666a5071b83b06f96dac780a0348814ebb650494e1098c97d1ff17db8a`
