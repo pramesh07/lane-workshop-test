@@ -1,3 +1,8 @@
+---
+approved_by: "Pramesh Karmacharya"
+approved_at: "2026-11-26"
+approved_sha256: "8594a903f49802f0c9aab150ee677d43255e9fbee0346ac3c6184350ef7e75f2"
+---
 ## Verification — Task T-qa-task-search-tc-03 — 2026-11-26
 > The QA report of one case — gate 3, the task's only stamp. Copy to `verification.md` BEFORE
 > `lane review`. The stamp binds the storyboard through its sha256 below. How to fill and
