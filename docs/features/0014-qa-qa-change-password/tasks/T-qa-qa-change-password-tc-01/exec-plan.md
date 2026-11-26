@@ -7,20 +7,20 @@ approved_at: ""
 planned_behaviors: ""
 ---
 ## Exec Plan — Task T-qa-qa-change-password-tc-01
-> Authored during planning, before any code. ★GATE where this kind signs the plan — run `lane` and read the step: at `approve-plan` a DEV/SA approves via `lane approve` BEFORE any code (lane writes the stamp). When `lane` says there is no plan gate on this kind, this document is drafted and never signed, and the approved spec is what bounds it. Resolve all ambiguities first either way.
+> No plan gate on qa — the approved TEST-CASES.md (TC-01 / snapshot-TSD.md) bounds this plan.
 
-**Will build:** (mapped to each AC)
--
-**Approach:** high-level only — NOT implementation prescription
-**Boundaries & mocks:** (from the approved spec's Boundaries section) what's FAKED (network/external services, clock, randomness, filesystem) vs REAL. Each fake = an injected port. Boundaries non-empty ⇒ name the smoke AC that hits the real one in a realistic environment.
--
-**Behaviors (TDD order):** B-1 first (tracer bullet), then B-2, B-3 … ; include the `e2e` behavior
--
-**PR will contain:**
--
-**Open questions / ambiguities:** (MUST be resolved before execution)
--
-**Path:** L (lean, default) | R (rich)
-**Escalation signals hit (≥2 → R):** ambiguities≥3 · blast-radius≥3 · security · amendments≥2 · prior-fail · self-flag
-**If overriding R→L:** risk acknowledged here + SA co-signs Verification.
-- [ ] Refactor pass done (on green; tests unchanged) — before PR
+**Case:** TC-01 — "Change password" button opens dialog with correct fields (S-0005.02 AC-1)
+
+**Exploration:** Manually walk the test steps in the browser against the running app: confirm the "Change password" button is visible in the board header next to "Log out", click it, and verify the dialog opens with exactly the three expected fields and a Submit button. Record verdict and screenshot in STORYBOARD.md.
+
+**Environment:**
+- App: BASE_URL from `qa-automation/.env` (default `http://localhost:5173`) — never boot the app here
+- Browser: Chrome
+
+**Test data:** Register a unique user (`email-{uuid}@example.com` / `OldPass1!`) at the start of the run; log in before the test step.
+
+**Automation (after PASS storyboard):**
+- E2E file: `qa-automation/cypress/e2e/spec/change-password/tc-01-button-opens-dialog.cy.ts`
+- Approach: register user via UI, navigate to board, assert button presence, click, assert dialog fields
+
+**Open questions:** None.
