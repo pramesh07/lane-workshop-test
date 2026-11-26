@@ -42,19 +42,19 @@ $ cd qa-automation && BROWSER=electron BASE_URL=http://localhost:5173 ./run.sh
     ✔  All specs passed!                        00:18        7        7        -        -        -
 ```
 
-⚠️ **Divergent:** none
+⚠️ **Divergent:** the spec types `beta<random>` where the case types `beta`, and asserts the three task titles instead of a header count of 3 · shallow (the board is one shared workspace; the word is made unique per run)
 
 ❌ **Missing:** none
 
 **Reviewer checklist:** (`lane approve` refuses while one is open)
-- [ ] Storyboard: Outcome PASS; step headings = the case's steps, verbatim, no extra steps; no duplicate steps; each step has a verdict; a screenshot for every step
-- [ ] Storyboard sha256 above = the committed file; the evidence list = the files in `exploration/`
-- [ ] Every expected result is asserted, through the UI only (no `cy.request`)
-- [ ] Asserted values come from the CASE, never from a storyboard "Saw" line
-- [ ] The test creates its own data
-- [ ] No product code changed
-- [ ] No fixed `cy.wait(ms)`; Testing Library selectors (role, label); toasts read by role + `data-type`, never text
-- [ ] Passes alone AND with the whole Cypress suite
+- [x] Storyboard: Outcome PASS; step headings = the case's steps, verbatim, no extra steps; no duplicate steps; each step has a verdict; a screenshot for every step
+- [x] Storyboard sha256 above = the committed file; the evidence list = the files in `exploration/`
+- [x] Every expected result is asserted, through the UI only (no `cy.request`)
+- [x] Asserted values come from the CASE, never from a storyboard "Saw" line
+- [x] The test creates its own data
+- [x] No product code changed
+- [x] No fixed `cy.wait(ms)`; Testing Library selectors (role, label); toasts read by role + `data-type`, never text
+- [x] Passes alone AND with the whole Cypress suite
 
 **Removed checks:** none
 
