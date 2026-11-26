@@ -1,3 +1,8 @@
+---
+approved_by: "Pramesh Karmacharya"
+approved_at: "2026-11-26"
+approved_sha256: "f74394840f265c4be2219e677fe97c8c0b96db8b514b175dfcde488366e355ec"
+---
 # Exploration storyboard — Task T-qa-task-search-tc-03 — TC-03: Clear control restores the full board
 > The frozen case (`snapshot-TSD.md`) walked once, step by step — a screenshot for every step
 > (UI). Signed
