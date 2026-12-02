@@ -19,9 +19,9 @@ jobs:
       (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      pull-requests: read
-      issues: read
+      contents: write
+      pull-requests: write
+      issues: write
       id-token: write
       actions: read # Required for Claude to read CI results on PRs
     steps:
@@ -29,6 +29,45 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Write MCP config
+        run: |
+          cat > /tmp/mcp-config.json << 'EOF'
+          {
+            "mcpServers": {
+              "playwright": {
+                "command": "npx",
+                "args": ["@playwright/mcp@latest", "--headless"],
+                "env": {
+                  "PLAYWRIGHT_BROWSERS_PATH": "0"
+                }
+              },
+              "github": {
+                "command": "npx",
+                "args": ["-y", "@modelcontextprotocol/server-github"],
+                "env": {
+                  "GITHUB_PERSONAL_ACCESS_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+                }
+              },
+              "filesystem": {
+                "command": "npx",
+                "args": ["-y", "@modelcontextprotocol/server-filesystem", "${{ github.workspace }}"]
+              }
+            }
+          }
+          EOF
 
       - name: Run Claude Code
         id: claude
@@ -40,11 +79,29 @@ jobs:
           additional_permissions: |
             actions: read
 
-          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.
-          # prompt: 'Update the pull request description to include a summary of changes.'
+          claude_args: >-
+            --mcp-config /tmp/mcp-config.json
+            --allowedTools "Bash(npm run *),Bash(npx playwright *),Bash(npx playwright test*),Bash(gh *),mcp__playwright__*,mcp__github__*,mcp__filesystem__*"
+            --system-prompt "You have access to the following MCP servers:
+            1. playwright — full browser control via MCP tools (navigate, click, screenshot, fill forms, assert).
+               Always save screenshots to ./playwright-screenshots/<descriptive-name>.png.
+               After taking screenshots, upload each one to the PR as an inline image using:
+                 gh api repos/{owner}/{repo}/issues/{pr_number}/comments \
+                   -f body='![screenshot](URL)'
+               To get a hosted URL for a screenshot, run:
+                 gh api -X POST /repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/assets \
+                   --input <(cat screenshot.png) -H 'Content-Type: image/png'
+               Then embed the returned URL as a markdown image in a PR comment so reviewers can see it inline.
+            2. github — read/write GitHub resources (issues, PRs, files) via mcp__github__* tools.
+            3. filesystem — read/write files in the workspace via mcp__filesystem__* tools.
+            Prefer MCP tools over raw Bash where available. For UI changes, always screenshot before and after, attach them to the PR, and post a summary comment."
 
-          # Optional: Add claude_args to customize behavior and configuration
-          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
-          # or https://code.claude.com/docs/en/cli-reference for available options
-          # claude_args: '--allowed-tools Bash(gh pr *)'
+      - name: Upload screenshots as artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-screenshots
+          path: playwright-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
 
